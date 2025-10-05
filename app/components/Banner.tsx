@@ -1,0 +1,34 @@
+import Image from "next/image";
+
+const Banner = () => {
+  return (
+    <section className="relative w-full h-[500px] md:h-[600px] lg:h-[700px]">
+      {/* Background Image */}
+      <Image
+        src="/image/banner.jpg"
+        alt="AgroFarm Banner"
+        fill
+        className="object-cover object-center filter brightness-30 clip-top-diagonal" 
+        priority
+      />
+
+      {/* Overlay Text */}
+      <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+          Fresh & Organic Produce
+        </h1>
+        <p className="text-sm md:text-lg text-white mb-6 max-w-xl">
+          Delivering farm fresh fruits, vegetables, and grains directly to your doorstep.
+        </p>
+        <a
+          href="/products"
+          className="bg-green-600 text-white py-3 px-6 rounded-md hover:bg-yellow-400 hover:text-dark-bg transition duration-200"
+        >
+          Shop Now
+        </a>
+      </div>
+    </section>
+  );
+};
+
+export default Banner;
