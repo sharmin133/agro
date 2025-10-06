@@ -2,7 +2,7 @@ import { FiRefreshCcw, FiTruck, FiMapPin } from "react-icons/fi";
 
 const FeatureBatches = () => {
   return (
-    <div className="relative -mt-12 z-10 w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-6">
+    <div className="relative -mt-12 z-10 w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-6 pb-20">
       {/* Card 1 */}
       <div className="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center">
         <FiRefreshCcw className="text-green-600 text-3xl mb-3" />

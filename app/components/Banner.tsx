@@ -21,7 +21,7 @@ const Banner = () => {
           Delivering farm fresh fruits, vegetables, and grains directly to your doorstep.
         </p>
         <a
-          href="/products"
+          href="/shop"
           className="bg-green-600 text-white py-3 px-6 rounded-md hover:bg-yellow-400 hover:text-dark-bg transition duration-200"
         >
           Shop Now

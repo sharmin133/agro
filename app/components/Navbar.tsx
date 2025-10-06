@@ -7,7 +7,6 @@ import { FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-
   return (
     <nav className="bg-green-600 shadow-md">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,13 +18,12 @@ const Navbar = () => {
               <Image src="/image/logo.png" alt="Logo" width={80} height={80} />
             </Link>
           </div>
-
           {/* Menu Links Center */}
           <div className="hidden md:flex space-x-6 items-center text-white mx-auto">
             <Link href="/" className="hover:text-yellow-400">Home</Link>
-            <Link href="/about" className="hover:text-yellow-400">About Us</Link>
-            <Link href="/products" className="hover:text-yellow-400">Products</Link>
+          
             <Link href="/shop" className="hover:text-yellow-400">Shop</Link>
+            <Link href="/about" className="hover:text-yellow-400">About Us</Link>
             <Link href="/contact" className="hover:text-yellow-400">Contact</Link>
             <Link href="/cart" className="btn btn-ghost btn-circle text-white hover:bg-yellow-100 hover:text-green-600">
               <FiShoppingCart size={20} />
@@ -61,9 +59,9 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden bg-green-600 px-2 pt-2 pb-4 space-y-1 text-white">
           <Link href="/" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">Home</Link>
-          <Link href="/about" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">About Us</Link>
-          <Link href="/products" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">Products</Link>
+        
           <Link href="/shop" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">Shop</Link>
+           <Link href="/about" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">About Us</Link>
           <Link href="/contact" className="block px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded">Contact</Link>
           <Link href="/cart" className=" px-2 py-1 hover:bg-yellow-400 hover:text-green-600 rounded flex items-center gap-2">
             <FiShoppingCart /> Cart
