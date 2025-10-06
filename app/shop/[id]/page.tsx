@@ -18,7 +18,7 @@ const ProductDetailPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-yellow-50">
         <p className="text-green-700 text-xl font-semibold">Product not found!</p>
-        <Link href="/products" className="ml-4 text-blue-600 underline">
+        <Link href="/shop" className="ml-4 text-blue-600 underline">
           Back to Shop
         </Link>
       </div>
@@ -30,9 +30,10 @@ const ProductDetailPage = () => {
 
   const handleAddToCart = () => {
     try {
-      // Example: Add to cart logic here (context, redux, localStorage)
+      // TODO: Add actual add-to-cart logic (context, redux, localStorage)
       toast.success(`Added ${quantity} ${product.name}(s) to cart!`);
-    } catch (error) {
+    } catch (err) {
+      console.error(err);
       toast.error("Failed to add product to cart.");
     }
   };
@@ -58,6 +59,7 @@ const ProductDetailPage = () => {
           <div className="md:w-1/2 flex flex-col gap-4">
             <p className="text-green-800 font-bold text-xl">${product.price}</p>
 
+            {/* Rating */}
             <div className="flex text-yellow-400">
               {Array.from({ length: product.rating }, (_, i) => (
                 <FaStar key={i} />

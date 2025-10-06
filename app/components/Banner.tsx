@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const Banner = () => {
   return (
@@ -20,12 +21,12 @@ const Banner = () => {
         <p className="text-sm md:text-lg text-white mb-6 max-w-xl">
           Delivering farm fresh fruits, vegetables, and grains directly to your doorstep.
         </p>
-        <a
+        <Link
           href="/shop"
           className="bg-green-600 text-white py-3 px-6 rounded-md hover:bg-yellow-400 hover:text-dark-bg transition duration-200"
         >
           Shop Now
-        </a>
+        </Link>
       </div>
     </section>
   );
