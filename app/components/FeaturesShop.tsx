@@ -3,13 +3,13 @@ import Link from "next/link";
 
 const FeaturesShop = () => {
   return (
-    <section className="w-full ">
+    <section className="w-full py-24 ">
       <div className=" ">
         {/* Two Product Cards */}
-<div className="relative -mb-36 z-10 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 px-6 pb-20">
+<div className="relative -mb-36 z-10 w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 px-6 pb-20">
   {/* Card A */}
   <div className="relative rounded-xl overflow-hidden shadow-lg">
-    <div className="w-full h-[320px] relative">
+    <div className="w-full h-[250px] relative">
       <Image
         src="/image/card1.png"
         alt="Product 1"
@@ -19,14 +19,15 @@ const FeaturesShop = () => {
       {/* overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
       {/* content */}
-      <div className="absolute left-4 bottom-4 flex flex-col gap-3">
+      <div className="absolute left-4 bottom-16 flex flex-col gap-3">
         <div className="text-white">
-          <h3 className="text-lg font-semibold">Organic Tomatoes</h3>
-          <p className="text-sm text-white/90">Freshly harvested — perfect for salads.</p>
+          <h3 className="text-lg font-semibold">100% ORGANIC</h3>
+          <p className="text-sm text-white/90">Healthy Products
+Everyday</p>
         </div>
         <Link
           href="/shop"
-          className="inline-block bg-yellow-400 text-green-800 py-2 px-4 rounded-md font-medium shadow-sm hover:bg-yellow-300 transition"
+          className="inline-block bg-white text-green-800 py-2 px-4 rounded-md font-medium shadow-sm hover:bg-green-600 transition"
         >
           Order Now
         </Link>
@@ -36,7 +37,7 @@ const FeaturesShop = () => {
 
   {/* Card B */}
   <div className="relative rounded-xl overflow-hidden shadow-lg">
-    <div className="w-full h-[320px] relative">
+    <div className="w-full h-[250px] relative">
       <Image
         src="/image/card2.png"
         alt="Product 2"
@@ -46,14 +47,15 @@ const FeaturesShop = () => {
       {/* overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
       {/* content */}
-      <div className="absolute left-4 bottom-4 flex flex-col gap-3">
+      <div className="absolute left-4 bottom-16 flex flex-col gap-3">
         <div className="text-white">
-          <h3 className="text-lg font-semibold">Organic Honey</h3>
-          <p className="text-sm text-white/90">Pure, raw honey from trusted local farms.</p>
+          <h3 className="text-lg font-semibold">100% ORGANIC</h3>
+          <p className="text-sm text-white/90">Quality Organic
+Food Store</p>
         </div>
         <Link
           href="/shop"
-          className="inline-block bg-yellow-400 text-green-800 py-2 px-4 rounded-md font-medium shadow-sm hover:bg-yellow-300 transition"
+          className="inline-block bg-white text-green-800 py-2 px-4 rounded-md font-medium shadow-sm hover:bg-green-600 transition"
         >
           Order Now
         </Link>
@@ -78,7 +80,8 @@ const FeaturesShop = () => {
             {/* content */}
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6">
               <div className="text-center md:text-left text-white max-w-xl">
-                <h2 className="text-2xl md:text-4xl font-bold mb-2">Seasonal Fresh Picks</h2>
+                <h2 className="text-2xl md:text-4xl text-green-200 font-bold mb-2">Be Healthy & Eat Only Fresh
+Organic Vagetables</h2>
                 <p className="text-sm md:text-base text-white/90">
                   Carefully selected farm-fresh vegetables and fruits — delivered fast and fresh.
                 </p>
@@ -87,9 +90,9 @@ const FeaturesShop = () => {
               <div>
                 <Link 
                   href="/shop"
-                  className="inline-block bg-green-600 text-white py-3 px-6 rounded-md shadow-md hover:bg-yellow-400 hover:text-green-800 transition"
+                  className="inline-block bg-green-600 text-white py-3 px-6 rounded-md shadow-md hover:bg-green-800 hover:text-black transition"
                 >
-                  Shop
+                  Shop Now
                 </Link>
               </div>
             </div>

@@ -7,7 +7,7 @@ import FeaturesOffer from "./components/FeaturesOffer";
 
 export default function Home() {
   return (
-  <div className="bg-gray-300">
+  <div className="bg-[#F2F2F2]">
    <Banner></Banner>
 <FeatureBatches></FeatureBatches>
 <FeaturesOffer></FeaturesOffer>
