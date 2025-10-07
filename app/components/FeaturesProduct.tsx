@@ -21,7 +21,7 @@ const FeaturedProduct = () => {
   return (
     <section className="w-full bg-green-50 py-12">
       <div className="mx-24 px-6">
-        <h2 className="text-3xl font-bold text-green-700 mb-12 text-center">
+        <h2 className="text-3xl md:text-5xl font-bold text-green-700 mb-12 text-center">
           Featured Products
         </h2>
 
