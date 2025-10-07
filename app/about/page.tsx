@@ -6,7 +6,7 @@ const AboutUs = () => {
   return (
     <section className="w-full bg-green-50">
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12">
+      <div className=" mx-24 px-6 py-20 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2 relative w-full h-96 md:h-[500px] rounded-xl overflow-hidden shadow-lg">
           <Image
             src="/image/agro.jpg"
@@ -18,8 +18,8 @@ const AboutUs = () => {
         </div>
 
         <div className="md:w-1/2 flex flex-col gap-6">
-          <h1 className="text-6xl font-extrabold text-green-800">
-            About <span className="text-yellow-500">ZettaAgro</span>
+          <h1 className="text-6xl font-extrabold text-black">
+            About <span className="text-green-800">ZettaAgro</span>
           </h1>
           <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
             At <span className="font-semibold text-green-800">ZettaAgro</span>, we provide innovative solutions to empower agricultural teams. Our platform simplifies operations and helps teams work smarter and more efficiently.
@@ -27,7 +27,7 @@ const AboutUs = () => {
           <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
             We are committed to innovation, transparency, and excellence in supporting the agricultural sector with modern technology and reliable services.
           </p>
-          <button className="self-start bg-green-700 text-white py-3 px-7 rounded-lg shadow-lg hover:bg-yellow-400 hover:text-green-800 transition font-semibold text-lg">
+          <button className="self-start bg-green-600 text-white py-3 px-7 rounded-lg shadow-lg hover:bg-green-800 hover:text-black transition font-semibold text-lg">
             Learn More
           </button>
         </div>
@@ -77,15 +77,19 @@ const AboutUs = () => {
       </div>
 
       {/* Call To Action Section */}
-      <div className="bg-green-600 py-20 text-center text-white ">
-        <h2 className="text-4xl md:text-5xl font-bold mb-5">Experience the Innovation of ZettaAgro</h2>
-        <p className="text-lg md:text-xl mb-8">
-          Join agricultural teams who rely on ZettaAgro for smarter, more efficient operations.
-        </p>
-        <button className="bg-yellow-400 text-green-800 py-4 px-8 rounded-lg font-semibold hover:bg-white transition text-lg">
-          Get Started
-        </button>
-      </div>
+  <div className="bg-gradient-to-r from-green-200 via-green-100 to-green-200 py-20 text-center text-white">
+  <h2 className="text-3xl md:text-5xl font-bold mb-5 text-black drop-shadow-lg">
+    Experience the Innovation of <span className="text-green-700">ZettaAgro</span>
+  </h2>
+  <p className="text-lg md:text-xl mb-8 text-green-100 max-w-3xl mx-auto leading-relaxed">
+    Join agricultural teams who rely on ZettaAgro for smarter, more efficient operations.
+  </p>
+  <button className="bg-green-700 text-black
+   py-4 px-10 rounded-xl font-semibold hover:bg-white hover:text-green-800 transition duration-300 shadow-lg">
+    Get Started
+  </button>
+</div>
+
     </section>
   );
 };
