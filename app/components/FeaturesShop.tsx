@@ -69,7 +69,7 @@ Food Store</p>
         <div className="relative rounded-xl overflow-hidden shadow-xl">
           <div className="w-full h-[220px] md:h-[300px] lg:h-[360px] relative">
             <Image
-              src="/image/shop.png"
+              src="/image/shop.jpg"
               alt="Promo"
               fill
               className="object-cover object-center"
@@ -80,7 +80,7 @@ Food Store</p>
             {/* content */}
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6">
               <div className="text-center md:text-left text-white max-w-xl">
-                <h2 className="text-2xl md:text-4xl text-green-200 font-bold mb-2">Be Healthy & Eat Only Fresh
+                <h2 className="text-2xl md:text-4xl text-white font-bold mb-2">Be Healthy & Eat Only Fresh
 Organic Vagetables</h2>
                 <p className="text-sm md:text-base text-white/90">
                   Carefully selected farm-fresh vegetables and fruits — delivered fast and fresh.
