@@ -22,7 +22,7 @@ const Login = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-white to-green-200 px-6 py-12">
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-white to-green-200 px-6 ">
       <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-green-200 p-10 rounded-2xl shadow-xl">
         <h2 className="text-4xl font-bold text-green-800 text-center mb-6">Welcome Back</h2>
         <p className="text-center text-gray-600 mb-8">
