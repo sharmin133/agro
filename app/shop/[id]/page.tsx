@@ -57,7 +57,7 @@ const ProductDetailPage = () => {
 
           {/* Product Info */}
           <div className="md:w-1/2 flex flex-col gap-4">
-            <p className="text-green-800 font-bold text-xl">${product.price}</p>
+            <p className="text-green-700 font-bold text-xl">${product.price}</p>
 
             {/* Rating */}
             <div className="flex text-yellow-400">
@@ -93,7 +93,7 @@ const ProductDetailPage = () => {
             {/* Add to Cart */}
             <button
               onClick={handleAddToCart}
-              className="mt-6 bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-yellow-400 hover:text-green-800 transition"
+              className="mt-6 bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-800 hover:text-black transition"
             >
               Add to Cart
             </button>
