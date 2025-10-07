@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 
 interface LoginFormInputs {
@@ -7,7 +8,7 @@ interface LoginFormInputs {
   password: string;
 }
 
-const Login= () => {
+const Login = () => {
   const {
     register,
     handleSubmit,
@@ -21,47 +22,84 @@ const Login= () => {
   };
 
   return (
-    <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-      <h2 className="text-2xl font-bold text-green-700 mb-6 text-center">Login</h2>
-
-      {isSubmitSuccessful && (
-        <p className="text-center text-green-700 font-semibold mb-4">
-          Successfully submitted!
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-white to-green-200 px-6 py-12">
+      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-green-200 p-10 rounded-2xl shadow-xl">
+        <h2 className="text-4xl font-bold text-green-800 text-center mb-6">Welcome Back</h2>
+        <p className="text-center text-gray-600 mb-8">
+          Please log in to continue to your account
         </p>
-      )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-        <input
-          type="email"
-          placeholder="Email"
-          {...register("email", {
-            required: "Email is required",
-            pattern: { value: /^\S+@\S+$/i, message: "Invalid email" },
-          })}
-          className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
-            errors.email ? "border-red-500" : "border-green-300"
-          }`}
-        />
-        {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
+        {isSubmitSuccessful && (
+          <p className="text-center text-green-700 font-semibold mb-4">
+            ✅ Successfully logged in!
+          </p>
+        )}
 
-        <input
-          type="password"
-          placeholder="Password"
-          {...register("password", { required: "Password is required" })}
-          className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
-            errors.password ? "border-red-500" : "border-green-300"
-          }`}
-        />
-        {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+          {/* Email */}
+          <div>
+            <input
+              type="email"
+              placeholder="Email Address"
+              {...register("email", {
+                required: "Email is required",
+                pattern: { value: /^\S+@\S+$/i, message: "Invalid email" },
+              })}
+              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
+                errors.email ? "border-red-500" : "border-green-300"
+              }`}
+            />
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+            )}
+          </div>
 
-        <button
-          type="submit"
-          className="bg-green-700 text-white py-3 px-6 rounded-lg shadow-md hover:bg-yellow-400 hover:text-green-800 transition font-semibold"
-        >
-          Login
-        </button>
-      </form>
-    </div>
+          {/* Password */}
+          <div>
+            <input
+              type="password"
+              placeholder="Password"
+              {...register("password", { required: "Password is required" })}
+              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
+                errors.password ? "border-red-500" : "border-green-300"
+              }`}
+            />
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+            )}
+          </div>
+
+          {/* Forgot Password */}
+          <div className="text-right">
+            <a
+              href="#"
+              className="text-sm text-green-700 hover:underline hover:text-green-900 transition"
+            >
+              Forgot password?
+            </a>
+          </div>
+
+          {/* Button */}
+          <button
+            type="submit"
+            className="bg-green-700 text-white py-3 px-6 rounded-lg shadow-md hover:bg-black transition font-semibold text-lg"
+          >
+            Login
+          </button>
+
+          {/* Footer Links */}
+          <p className="text-center text-gray-700 mt-4">
+            Don’t have an account?{" "}
+            <Link
+              href="/register"
+              className="text-green-700 font-semibold hover:text-green-900 transition"
+            >
+              Register
+            </Link>
+          </p>
+        </form>
+      </div>
+    </section>
   );
 };
 
