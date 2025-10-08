@@ -16,7 +16,9 @@ const Navbar = () => {
     { name: "Shop", href: "/shop", icon: <FiShoppingBag /> },
     { name: "About Us", href: "/about", icon: <FiInfo /> },
     { name: "Contact", href: "/contact", icon: <FiPhone /> },
+     { name: "Add Product", href: "/products/addProduct" },
   ];
+
 
   return (
     <nav className="bg-gradient-to-r from-green-500 via-green-600 to-green-700 shadow-lg">
