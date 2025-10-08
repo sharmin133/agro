@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, ChangeEvent, FormEvent } from "react";
+import { useState, ChangeEvent, FormEvent, useEffect } from "react";
+import { addProduct, getCategories } from "../server-action";
 
 interface FormDataType {
   name: string;
@@ -8,6 +9,11 @@ interface FormDataType {
   description: string;
   rating: string;
   categoryId: string;
+}
+
+interface CategoryType {
+  id: number;
+  name: string;
 }
 
 export default function AddProductPage() {
@@ -18,36 +24,62 @@ export default function AddProductPage() {
     rating: "",
     categoryId: "",
   });
-
   const [image, setImage] = useState<File | null>(null);
+  const [categories, setCategories] = useState<CategoryType[]>([]);
 
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  // fetch categories from server
+  useEffect(() => {
+    const fetchCategories = async () => {
+      const data = await getCategories();
+      setCategories(data);
+    };
+    fetchCategories();
+  }, []);
+
+  // handle input change
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // handle file change
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) setImage(e.target.files[0]);
   };
 
+  // convert file to base64
+  const fileToBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        const result = reader.result as string;
+        const base64 = result.split(",")[1]; // remove prefix
+        resolve(base64);
+      };
+      reader.onerror = (err) => reject(err);
+    });
+
+  // handle submit
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!image) return alert("Please select an image");
 
-    const data = new FormData();
-    Object.entries(formData).forEach(([key, value]) => data.append(key, value));
-    data.append("image", image);
-
     try {
-      const res = await fetch("/products", { method: "POST", body: data });
-      const result = await res.json();
+      const base64 = await fileToBase64(image);
 
-      if (result.success) alert("Product added successfully");
-      else alert(result.error);
-    } catch (err) {
-      alert("Failed to add product");
+      const formDataToSend = new FormData();
+      Object.entries(formData).forEach(([key, value]) => formDataToSend.append(key, value));
+      formDataToSend.append("imageBase64", base64); // send base64 instead of File
+
+      const product = await addProduct(formDataToSend);
+      alert(`Product "${product.name}" added successfully!`);
+
+      // reset form
+      setFormData({ name: "", price: "", description: "", rating: "", categoryId: "" });
+      setImage(null);
+    } catch (err: any) {
       console.error(err);
+      alert(err.message || "Failed to add product");
     }
   };
 
@@ -57,9 +89,7 @@ export default function AddProductPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-lg bg-white shadow-md rounded-lg p-6 md:p-8 flex flex-col gap-4"
       >
-        <h2 className="text-2xl font-bold text-black mb-4 text-center">
-          Add New Product
-        </h2>
+        <h2 className="text-2xl font-bold text-black mb-4 text-center">Add New Product</h2>
 
         <input
           type="text"
@@ -111,9 +141,9 @@ export default function AddProductPage() {
           className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
         >
           <option value="">Select Category</option>
-          <option value="1">Organic Food</option>
-          <option value="2">Fresh Vegetables</option>
-          <option value="3">Harvest</option>
+          {categories.map((cat) => (
+            <option key={cat.id} value={cat.id}>{cat.name}</option>
+          ))}
         </select>
 
         <input

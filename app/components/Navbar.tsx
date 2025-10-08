@@ -16,7 +16,7 @@ const Navbar = () => {
     { name: "Shop", href: "/shop", icon: <FiShoppingBag /> },
     { name: "About Us", href: "/about", icon: <FiInfo /> },
     { name: "Contact", href: "/contact", icon: <FiPhone /> },
-     { name: "Add Product", href: "/products/addProduct" },
+    { name: "Add Product", href: "/products/addProduct" },
   ];
 
 
