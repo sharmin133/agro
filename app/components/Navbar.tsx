@@ -9,7 +9,7 @@ import { FaCartShopping } from "react-icons/fa6";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname(); // current route
+  const pathname = usePathname();
 
   const menuItems = [
     { name: "Home", href: "/", icon: <FiHome /> },
@@ -37,7 +37,7 @@ const Navbar = () => {
           </div>
 
           {/* Center Menu */}
-          <div className="hidden md:flex flex-1 justify-center space-x-10 text-white font-medium">
+          <div className="hidden md:flex  justify-center space-x-10 text-white font-medium">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
@@ -50,6 +50,7 @@ const Navbar = () => {
               </Link>
             ))}
           </div>
+
 
           {/* Right Auth + Cart */}
           <div className="hidden md:flex items-center space-x-6">
@@ -70,6 +71,8 @@ const Navbar = () => {
             </Link>
           </div>
 
+
+
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center">
             <button onClick={() => setIsOpen(!isOpen)} className="text-white">
@@ -78,6 +81,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
 
       {/* Mobile Menu */}
       {isOpen && (
