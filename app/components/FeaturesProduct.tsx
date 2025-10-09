@@ -3,35 +3,47 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaStar } from "react-icons/fa6";
-
-import productsData from "../data/products.json";
+import { useEffect, useState } from "react";
+import { getProducts } from "@/app/actions/getProductActions";
 
 interface Product {
   id: number;
   name: string;
   price: number;
   rating: number;
-  category: string;
   image: string;
+  category: {
+    id: number;
+    name: string;
+  };
 }
 
 const FeaturedProduct = () => {
-  const featuredProducts: Product[] = productsData.slice(0, 8);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const products = await getProducts(); // now typed correctly
+      setFeaturedProducts(products?.slice(0, 8) || []);
+    };
+    fetchProducts();
+  }, []);
+
+  if (!featuredProducts.length) return null;
 
   return (
     <section className="w-full bg-green-50 py-12">
-      <div className="mx-24 px-6">
+      <div className="mx-6 md:mx-24 px-6">
         <h2 className="text-3xl md:text-5xl font-bold text-green-700 mb-12 text-center">
           Featured Products
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {featuredProducts.map((product, index) => (
+          {featuredProducts.map((product) => (
             <div
-              key={index}
+              key={product.id}
               className="relative bg-gradient-to-b from-white/70 to-green-50/50 backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg transform transition hover:scale-105 hover:shadow-2xl"
             >
-              {/* Product Image */}
               <div className="relative w-full h-56 md:h-64">
                 <Image
                   src={product.image}
@@ -42,10 +54,10 @@ const FeaturedProduct = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent rounded-t-3xl"></div>
               </div>
 
-              {/* Product Info */}
               <div className="p-5 flex flex-col gap-3">
                 <h3 className="text-lg font-bold text-black">{product.name}</h3>
                 <p className="text-green-700 font-bold text-lg">${product.price}</p>
+                <p className="text-sm text-gray-500">{product.category.name}</p>
 
                 <div className="flex items-center gap-1">
                   {Array.from({ length: product.rating }, (_, i) => (
@@ -64,7 +76,6 @@ const FeaturedProduct = () => {
                 </Link>
               </div>
 
-              {/* Bottom Accent Bar */}
               <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-green-400 to-green-600 rounded-full"></div>
             </div>
           ))}
@@ -73,7 +84,7 @@ const FeaturedProduct = () => {
         <div className="mt-12 text-center">
           <Link
             href="/shop"
-            className="inline-block bg-green-700 text-black py-3 px-6 rounded-xl shadow-lg hover:bg-green-800  transition font-semibold"
+            className="inline-block bg-green-700 text-black py-3 px-6 rounded-xl shadow-lg hover:bg-green-800 transition font-semibold"
           >
             See All Products
           </Link>
