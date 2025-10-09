@@ -6,7 +6,7 @@ const AboutUs = () => {
   return (
     <section className="w-full bg-green-50">
       {/* Hero Section */}
-      <div className=" mx-24 px-6 py-20 flex flex-col md:flex-row items-center gap-12">
+      <div className=" md:mx-24 px-6 py-20 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2 relative w-full h-96 md:h-[500px] rounded-xl overflow-hidden shadow-lg">
           <Image
             src="/image/agro.jpg"
