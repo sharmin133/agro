@@ -54,7 +54,7 @@ const Footer = () => {
                 <li key={item.title}>
                   <Link
                     href={item.href}
-                    className="flex items-center text-sm hover:text-yellow-500 transition"
+                    className="flex items-center text-sm hover:text-white transition"
                   >
                     <span className="mr-2 text-green-700">•</span>
                     {item.title}
@@ -72,7 +72,7 @@ const Footer = () => {
                 <div key={index}>
                   <Link
                     href={item.href}
-                    className="block text-black font-semibold hover:text-yellow-500 transition"
+                    className="block text-black font-semibold hover:text-white transition"
                   >
                     {item.title}
                   </Link>
@@ -88,7 +88,7 @@ const Footer = () => {
             <div className="space-y-3 mb-6">
               <p className="flex items-center text-sm">
                 <SlPhone className="text-green-700 mr-2" />
-                <a href="tel:+8801711530552" className="hover:text-yellow-500">+8801711530552</a>
+                <a href="tel:+8801711530552" className="hover:text-white">+8801711530552</a>
               </p>
              
               <p className="flex items-start text-sm">
@@ -108,7 +108,7 @@ const Footer = () => {
               />
               <button
                 type="submit"
-                className="bg-green-700 text-black py-3 px-4 rounded-r-md hover:bg-yellow-500 hover:text-black transition"
+                className="bg-green-700 text-black py-3 px-4 rounded-r-md hover:bg-white hover:text-black transition"
               >
                 Subscribe
               </button>
@@ -119,8 +119,8 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center mt-12 text-sm">
           <p className="mb-4 md:mb-0">&copy; 2025 ZettaAgro. All Rights Reserved.</p>
           <div className="flex space-x-6">
-            <Link href="/terms" className="hover:text-yellow-500 transition">Terms of Use</Link>
-            <Link href="/privacy" className="hover:text-yellow-500 transition">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white  transition">Terms of Use</Link>
+            <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
           </div>
         </div>
       </div>
