@@ -1,125 +1,104 @@
 "use client";
 
-import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useState, ChangeEvent, FormEvent } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
-type FormValues = {
-  name: string;
-  email: string;
-  password: string;
-};
 
-const Register = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitSuccessful },
-    reset,
-  } = useForm<FormValues>();
+export default function RegisterPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+  const [message, setMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
 
-  const onSubmit = (data: FormValues) => {
-    console.log("Form Data:", data);
-    reset();
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) setImage(e.target.files[0]);
   };
 
-  return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-white to-green-200 px-6">
-      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-green-200 p-10 rounded-2xl shadow-xl">
-        <h2 className="text-4xl font-bold text-green-800 text-center mb-6">
-          Create Account
-        </h2>
-        <p className="text-center text-gray-600 mb-8">
-          Join us today and start your journey with ZettaAgro
-        </p>
+  const fileToBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve((reader.result as string).split(",")[1]);
+      reader.onerror = (err) => reject(err);
+    });
 
-        {isSubmitSuccessful && (
-          <p className="text-center text-green-700 font-semibold mb-4">
-            ✅ Successfully registered!
-          </p>
-        )}
+ const handleSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+  setMessage(""); setIsSuccess(null);
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-          {/* Name */}
-          <div>
-            <input
-              type="text"
-              placeholder="Full Name"
-              {...register("name", { required: "Name is required" })}
-              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
-                errors.name ? "border-red-500" : "border-green-300"
-              }`}
-            />
-            {errors.name && (
-              <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
-            )}
-          </div>
+  try {
+    let imageBase64: string | undefined;
+    if (image) imageBase64 = await fileToBase64(image);
 
-          {/* Email */}
-          <div>
-            <input
-              type="email"
-              placeholder="Email Address"
-              {...register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^\S+@\S+$/i,
-                  message: "Invalid email format",
-                },
-              })}
-              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
-                errors.email ? "border-red-500" : "border-green-300"
-              }`}
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-            )}
-          </div>
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password, imageBase64 }),
+    });
 
-          {/* Password */}
-          <div>
-            <input
-              type="password"
-              placeholder="Password"
-              {...register("password", {
-                required: "Password is required",
-                minLength: {
-                  value: 6,
-                  message: "Password must be at least 6 characters",
-                },
-              })}
-              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
-                errors.password ? "border-red-500" : "border-green-300"
-              }`}
-            />
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.password.message}
-              </p>
-            )}
-          </div>
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Registration failed");
 
-          {/* Button */}
-          <button
-            type="submit"
-            className="bg-green-700 text-white py-3 px-6 rounded-lg shadow-md hover:bg-black transition font-semibold text-lg"
-          >
-            Register
-          </button>
-
-          {/* Footer Links */}
-          <p className="text-center text-gray-700 mt-4">
-            Already have an account?{" "}
-            <Link
-              href="/login"
-              className="text-green-700 font-semibold hover:text-green-900 transition"
-            >
-              Login
-            </Link>
-          </p>
-        </form>
-      </div>
-    </section>
-  );
+     toast.success("Registration successful!");
+    setIsSuccess(true);
+    setName(""); setEmail(""); setPassword(""); setImage(null);
+  } catch (err: any) {
+    setMessage(err.message);
+    setIsSuccess(false);
+  }
 };
 
-export default Register;
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-green-100 px-6">
+      <ToastContainer position="top-center" autoClose={3000} />
+      <form onSubmit={handleSubmit} className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-4">
+        <h2 className="text-2xl font-bold text-green-700 text-center">Register</h2>
+
+        <input
+          type="text"
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="border rounded px-3 py-2 focus:outline-green-500"
+          required
+        />
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="border rounded px-3 py-2 focus:outline-green-500"
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="border rounded px-3 py-2 focus:outline-green-500"
+          required
+        />
+        <input
+          type="file"
+          onChange={handleFileChange}
+          className="border rounded px-3 py-2 focus:outline-green-500"
+        />
+
+        <button className="bg-green-700 text-white py-2 rounded hover:bg-green-900 transition">
+          Register
+        </button>
+
+        {message && (
+          <p className={`text-center mt-2 flex items-center justify-center gap-2 ${isSuccess ? "text-green-700" : "text-red-500"}`}>
+            {isSuccess ? <FaCheckCircle /> : <FaTimesCircle />}
+            {message}
+          </p>
+        )}
+      </form>
+    </div>
+  );
+}
