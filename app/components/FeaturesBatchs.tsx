@@ -20,21 +20,21 @@ const FeatureBatches = () => {
   ];
 
   return (
-    <div className="relative -mt-12 z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6 pb-20">
+    <div className="relative -mt-12 z-10 w-full max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-6 pb-16 justify-items-center">
       {features.map((feature, idx) => (
         <div
           key={idx}
-          className="relative bg-gradient-to-b from-white to-green-100 border border-transparent rounded-2xl p-4 flex flex-col items-center text-center shadow-md transition transform hover:scale-105 hover:shadow-2xl hover:border-green-400"
+          className="relative bg-gradient-to-b from-white to-green-100 border border-transparent rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center shadow-md transition transform hover:scale-105 hover:shadow-2xl hover:border-green-400 w-full max-w-xs"
         >
           {/* Icon with circular background */}
-          <div className="bg-green-200 rounded-full p-4 mb-5 text-green-700 text-4xl flex items-center justify-center shadow-inner">
+          <div className="bg-green-200 rounded-full p-2 sm:p-3 mb-2 sm:mb-3 text-green-700 text-2xl sm:text-3xl flex items-center justify-center shadow-inner">
             {feature.icon}
           </div>
-          <h3 className="font-bold text-black text-xl mb-2">{feature.title}</h3>
-          <p className="text-gray-600 text-sm">{feature.description}</p>
+          <h3 className="font-bold text-black text-base sm:text-lg mb-1">{feature.title}</h3>
+          <p className="text-gray-600 text-xs sm:text-sm">{feature.description}</p>
 
           {/* Optional accent bar */}
-          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-green-600 rounded-full"></div>
+          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-10 h-1 bg-green-600 rounded-full"></div>
         </div>
       ))}
     </div>
