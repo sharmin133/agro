@@ -22,7 +22,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-green-200 text-black">
-      <div className=" mx-24 px-6 py-16">
+      <div className="md:mx-24 px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-black/10 pb-12">
           
           {/* Column 1 */}

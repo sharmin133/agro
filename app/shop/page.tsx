@@ -1,35 +1,63 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { FaStar } from "react-icons/fa6";
-import productsData from "../data/products.json";
+import { getProducts } from "@/app/actions/getProductActions";
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  rating: number;
+  image: string;
+  category: {
+    name: string;
+  };
+}
 
 const PRODUCTS_PER_PAGE = 9;
 
-const ShopPage = () => {
-  const [currentPage, setCurrentPage] = useState(1);
+export default function ShopPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("");
-  const [priceRange, setPriceRange] = useState([0, 100]);
+  const [priceRange, setPriceRange] = useState([0, 10000]);
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const categories = [...new Set(productsData.map((p) => p.category))];
+  // Fetch products from server action
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const data = await getProducts();
+      setProducts(data);
+      setFilteredProducts(data);
+    };
+    fetchProducts();
+  }, []);
 
-  const filteredProducts = productsData
-    .filter(
+  // Categories for filter
+  const categories = [...new Set(products.map((p) => p.category.name))];
+
+  // Filtering + sorting
+  useEffect(() => {
+    let filtered = products.filter(
       (p) =>
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
         p.price >= priceRange[0] &&
         p.price <= priceRange[1] &&
-        (categoryFilter ? p.category === categoryFilter : true)
-    )
-    .sort((a, b) => {
-      if (sortOption === "lowToHigh") return a.price - b.price;
-      if (sortOption === "highToLow") return b.price - a.price;
-      return 0;
-    });
+        (categoryFilter ? p.category.name === categoryFilter : true)
+    );
+
+    if (sortOption === "lowToHigh") filtered.sort((a, b) => a.price - b.price);
+    if (sortOption === "highToLow") filtered.sort((a, b) => b.price - a.price);
+
+    setFilteredProducts(filtered);
+    setCurrentPage(1);
+  }, [searchQuery, sortOption, priceRange, categoryFilter, products]);
 
   const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
   const displayedProducts = filteredProducts.slice(
@@ -65,7 +93,7 @@ const ShopPage = () => {
           </select>
         </div>
 
-        {/* Main content */}
+        {/* Main Content */}
         <div className="flex flex-col md:flex-row gap-6">
           {/* Sidebar */}
           <aside className="md:w-1/4 bg-white p-5 rounded-xl shadow-md flex-shrink-0 border border-gray-200">
@@ -74,7 +102,7 @@ const ShopPage = () => {
             <input
               type="range"
               min={0}
-              max={100}
+              max={10000}
               value={priceRange[1]}
               onChange={(e) => setPriceRange([0, Number(e.target.value)])}
               className="w-full mb-4 accent-green-600"
@@ -115,9 +143,9 @@ const ShopPage = () => {
                 No products found.
               </p>
             )}
-            {displayedProducts.map((product, index) => (
+            {displayedProducts.map((product) => (
               <div
-                key={index}
+                key={product.id}
                 className="bg-white shadow-lg rounded-xl overflow-hidden flex flex-col border border-gray-200 hover:shadow-xl transition"
               >
                 <div className="relative w-full h-64">
@@ -193,10 +221,4 @@ const ShopPage = () => {
       </div>
     </section>
   );
-};
-
-export default ShopPage;
-
-
-
-
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { FiMenu, FiX, FiHome, FiShoppingBag, FiShoppingCart, FiInfo, FiPhone } from "react-icons/fi";
+import { FiMenu, FiX, FiHome, FiShoppingBag, FiShoppingCart, FiInfo, FiPhone, FiPlusCircle } from "react-icons/fi";
 import { FaCartShopping } from "react-icons/fa6";
 
 const Navbar = () => {
@@ -16,13 +16,13 @@ const Navbar = () => {
     { name: "Shop", href: "/shop", icon: <FiShoppingBag /> },
     { name: "About Us", href: "/about", icon: <FiInfo /> },
     { name: "Contact", href: "/contact", icon: <FiPhone /> },
-    { name: "Add Product", href: "/products/addProduct" },
+    { name: "Add Product", href: "/products/addProduct" , icon: <FiPlusCircle /> },
   ];
 
 
   return (
     <nav className="bg-gradient-to-r from-green-500 via-green-600 to-green-700 shadow-lg">
-      <div className="mx-24 px-4 sm:px-6 lg:px-8">
+      <div className="md:mx-24  px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
 
           {/* Logo */}
@@ -76,7 +76,7 @@ const Navbar = () => {
 
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex justify-between ">
             <button onClick={() => setIsOpen(!isOpen)} className="text-white">
               {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
