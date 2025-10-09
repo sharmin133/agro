@@ -7,6 +7,7 @@ import Link from "next/link";
 import { FaStar } from "react-icons/fa6";
 import toast, { Toaster } from "react-hot-toast";
 import { getProductById } from "@/app/actions/getProductActions";
+import { useSession } from "next-auth/react";
 
 interface ProductType {
   id: number;
@@ -18,11 +19,19 @@ interface ProductType {
   category: { name: string };
 }
 
+interface CartUpdate {
+  userId: string;
+  productId: number;
+  quantity: number;
+}
+
 const ProductDetailPage = () => {
   const { id } = useParams();
   const [product, setProduct] = useState<ProductType | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
+const { data: session } = useSession();
+  const userId = "currentUserId"; // TODO: replace with logged-in user id
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -41,9 +50,34 @@ const ProductDetailPage = () => {
 
   const increaseQuantity = () => setQuantity((prev) => prev + 1);
   const decreaseQuantity = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
-  const handleAddToCart = () => {
-    toast.success(`Added ${quantity} ${product?.name}(s) to cart!`);
-  };
+
+const handleAddToCart = async () => {
+  if (!product) return;
+
+  if (!session?.user?.id) {
+    toast.error("You must be logged in to add to cart");
+    return;
+  }
+
+  try {
+    const res = await fetch("/api/cart/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId: product.id, quantity }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      toast.success(`Added ${quantity} ${product.name}(s) to cart!`);
+    } else {
+      toast.error(data.error || "Failed to add to cart");
+    }
+  } catch (err: any) {
+    toast.error(err.message || "Failed to add to cart");
+  }
+};
+
 
   if (loading) {
     return (
@@ -119,7 +153,7 @@ const ProductDetailPage = () => {
           {/* Add to Cart */}
           <button
             onClick={handleAddToCart}
-            className="mt-4 sm:mt-6 bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-800 hover:text-black transition w-full sm:w-auto "
+            className="mt-4 sm:mt-6 bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-800 hover:text-black transition w-full sm:w-auto"
           >
             Add to Cart
           </button>

@@ -93,7 +93,7 @@ export default function AddProductPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 relative">
+    <div className="min-h-screen bg-gradient-to-b from-white via-green-50 to-green-100  flex items-center justify-center p-4 relative">
       <ToastContainer position="top-center" autoClose={3000} />
       <form
         onSubmit={handleSubmit}

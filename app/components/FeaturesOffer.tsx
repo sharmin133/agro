@@ -48,7 +48,7 @@ const FeaturesOffer = () => {
 
   return (
     <section className="w-full py-16 bg-gradient-to-r from-green-200 via-green-50 to-green-200">
-      <div className="w-full md:mx-24 px-4 sm:px-6">
+      <div className=" mx-24 px-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-green-800 mb-12 text-center">
           Special Offer - Today’s Hot Deals
         </h2>
@@ -59,7 +59,7 @@ const FeaturesOffer = () => {
               <div className="relative bg-gradient-to-b from-white to-green-50/50 backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transform transition hover:scale-105">
                 
                 {/* Product Image */}
-                <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 xl:h-80">
+                <div className="relative w-full h-48 md:h-64 ">
                   <Image
                     src={product.image}
                     alt={product.name}

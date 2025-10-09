@@ -1,106 +1,42 @@
 "use client";
 
-import Link from "next/link";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useState, FormEvent } from "react";
+import { signIn } from "next-auth/react";
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { useRouter } from "next/navigation";
 
-interface LoginFormInputs {
-  email: string;
-  password: string;
-}
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const router = useRouter();
 
-const Login = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitSuccessful },
-    reset,
-  } = useForm<LoginFormInputs>();
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
 
-  const onSubmit: SubmitHandler<LoginFormInputs> = (data) => {
-    console.log(data);
-    reset();
+    const res = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+
+    if (res?.error) {
+      toast.error(res.error, { autoClose: 3000 });
+    } else {
+      toast.success("Login successful!", { autoClose: 3000 });
+      setTimeout(() => router.push("/"), 1500);
+    }
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-white to-green-200 px-6 ">
-      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-green-200 p-10 rounded-2xl shadow-xl">
-        <h2 className="text-4xl font-bold text-green-800 text-center mb-6">Welcome Back</h2>
-        <p className="text-center text-gray-600 mb-8">
-          Please log in to continue to your account
-        </p>
-
-        {isSubmitSuccessful && (
-          <p className="text-center text-green-700 font-semibold mb-4">
-            ✅ Successfully logged in!
-          </p>
-        )}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-          {/* Email */}
-          <div>
-            <input
-              type="email"
-              placeholder="Email Address"
-              {...register("email", {
-                required: "Email is required",
-                pattern: { value: /^\S+@\S+$/i, message: "Invalid email" },
-              })}
-              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
-                errors.email ? "border-red-500" : "border-green-300"
-              }`}
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-            )}
-          </div>
-
-          {/* Password */}
-          <div>
-            <input
-              type="password"
-              placeholder="Password"
-              {...register("password", { required: "Password is required" })}
-              className={`w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500 transition ${
-                errors.password ? "border-red-500" : "border-green-300"
-              }`}
-            />
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
-            )}
-          </div>
-
-          {/* Forgot Password */}
-          <div className="text-right">
-            <a
-              href="#"
-              className="text-sm text-green-700 hover:underline hover:text-green-900 transition"
-            >
-              Forgot password?
-            </a>
-          </div>
-
-          {/* Button */}
-          <button
-            type="submit"
-            className="bg-green-700 text-white py-3 px-6 rounded-lg shadow-md hover:bg-black transition font-semibold text-lg"
-          >
-            Login
-          </button>
-
-          {/* Footer Links */}
-          <p className="text-center text-gray-700 mt-4">
-            Don’t have an account?{" "}
-            <Link
-              href="/register"
-              className="text-green-700 font-semibold hover:text-green-900 transition"
-            >
-              Register
-            </Link>
-          </p>
-        </form>
-      </div>
-    </section>
+    <div className="min-h-screen flex items-center justify-center bg-green-100 px-6">
+      <ToastContainer position="top-center" />
+      <form onSubmit={handleSubmit} className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-4">
+        <h2 className="text-2xl font-bold text-green-700 text-center">Login</h2>
+        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="border rounded px-3 py-2 focus:outline-green-500"/>
+        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required className="border rounded px-3 py-2 focus:outline-green-500"/>
+        <button className="bg-green-700 text-white py-2 rounded hover:bg-green-900 transition">Login</button>
+      </form>
+    </div>
   );
-};
-
-export default Login;
+}
