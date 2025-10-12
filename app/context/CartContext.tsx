@@ -6,6 +6,8 @@ interface CartContextType {
   cartItems: any[];
   setCartItems: (items: any[]) => void;
   fetchCart: (userId: string) => void;
+  addToCartLocal: (item: any) => void;
+  removeFromCartLocal: (id: number) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -19,8 +21,27 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setCartItems(data);
   };
 
+  const addToCartLocal = (item: any) => {
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.id === item.id);
+      if (existing) {
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, quantity: i.quantity + item.quantity } : i
+        );
+      } else {
+        return [...prev, item];
+      }
+    });
+  };
+
+  const removeFromCartLocal = (id: number) => {
+    setCartItems((prev) => prev.filter((i) => i.id !== id));
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, setCartItems, fetchCart }}>
+    <CartContext.Provider
+      value={{ cartItems, setCartItems, fetchCart, addToCartLocal, removeFromCartLocal }}
+    >
       {children}
     </CartContext.Provider>
   );

@@ -80,7 +80,7 @@ const CartPage = () => {
             <tbody>
               {cartItems.map((item) => (
                 <tr key={item.id} className="border-t border-green-200">
-                  <td className="py-2 px-4">{item.product.name}</td>
+                  <td className="py-2 px-4">{item.product?.name}</td>
                   <td className="py-2 px-4 text-center">{item.quantity}</td>
                   <td className="py-2 px-4 text-right">${item.product.price * item.quantity}</td>
                   <td className="py-2 px-4 text-center">
