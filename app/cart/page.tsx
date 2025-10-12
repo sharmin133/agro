@@ -2,7 +2,7 @@
 
 import { useCart } from "@/app/context/CartContext";
 import { useEffect } from "react";
-import toast from "react-hot-toast";
+import Swal from "sweetalert2";
 import { useSession } from "next-auth/react";
 
 const CartPage = () => {
@@ -16,24 +16,47 @@ const CartPage = () => {
   }, [session?.user?.id]);
 
   const removeItem = async (id: number) => {
-    await fetch("/api/cart/remove", {
-      method: "DELETE",
-      body: JSON.stringify({ id }),
-      headers: { "Content-Type": "application/json" },
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "Do you want to remove this item from cart?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, remove it!",
+      cancelButtonText: "Cancel",
     });
-    if (session?.user?.id) fetchCart(session.user.id);
-    toast.success("Item removed from cart");
+
+    if (result.isConfirmed && session?.user?.id) {
+      await fetch("/api/cart/remove", {
+        method: "DELETE",
+        body: JSON.stringify({ id }),
+        headers: { "Content-Type": "application/json" },
+      });
+      fetchCart(session.user.id);
+      Swal.fire("Removed!", "Item removed from cart.", "success");
+    }
   };
 
   const purchaseItems = async () => {
     if (!session?.user?.id) return;
-    await fetch("/api/cart/purchase", {
-      method: "POST",
-      body: JSON.stringify({ userId: session.user.id }),
-      headers: { "Content-Type": "application/json" },
+
+    const result = await Swal.fire({
+      title: "Confirm Purchase",
+      text: "Are you sure you want to purchase these items?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, purchase!",
+      cancelButtonText: "Cancel",
     });
-    fetchCart(session.user.id);
-    toast.success("Purchase successful!");
+
+    if (result.isConfirmed) {
+      await fetch("/api/cart/purchase", {
+        method: "POST",
+        body: JSON.stringify({ userId: session.user.id }),
+        headers: { "Content-Type": "application/json" },
+      });
+      fetchCart(session.user.id);
+      Swal.fire("Success!", "Purchase completed successfully.", "success");
+    }
   };
 
   if (!session) return <p>Loading user...</p>;
