@@ -1,7 +1,7 @@
 import { Role } from "@/app/generated/prisma";
 import prisma from "@/app/lib/prisma";
 import bcrypt from "bcryptjs";
-import FormData from "form-data"; // install: npm install form-data
+import FormData from "form-data";
 
 export const POST = async (req: Request) => {
   try {
