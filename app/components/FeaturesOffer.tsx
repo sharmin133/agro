@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import Image from "next/image";
-import { FaStar } from "react-icons/fa6";
+import { Star } from "lucide-react"; 
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
@@ -76,10 +76,10 @@ const FeaturesOffer = () => {
 
                   <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
-                      <FaStar key={i} className="text-yellow-400" />
+                      <Star key={i} className="text-yellow-400" />
                     ))}
                     {Array.from({ length: 5 - product.rating }).map((_, i) => (
-                      <FaStar key={i + product.rating} className="text-gray-300" />
+                      <Star key={i + product.rating} className="text-gray-300" />
                     ))}
                   </div>
                 </div>

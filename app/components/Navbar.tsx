@@ -4,9 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { FiMenu, FiX, FiHome, FiShoppingBag, FiInfo, FiPhone, FiPlusCircle, FiShoppingCart } from "react-icons/fi";
-import { FaCartShopping } from "react-icons/fa6";
 import { useCart } from "../context/CartContext";
+import {Menu as LucideMenu,X as LucideX,Home,ShoppingBag,Info,Phone,PlusCircle,ShoppingCart} from "lucide-react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,10 +19,10 @@ const Navbar = () => {
   }, []);
 
   const menuItems = [
-    { name: "Home", href: "/", icon: <FiHome /> },
-    { name: "Shop", href: "/shop", icon: <FiShoppingBag /> },
-    { name: "About Us", href: "/about", icon: <FiInfo /> },
-    { name: "Contact", href: "/contact", icon: <FiPhone /> },
+    { name: "Home", href: "/", icon: <Home size={18} /> },
+    { name: "Shop", href: "/shop", icon: <ShoppingBag size={18} /> },
+    { name: "About Us", href: "/about", icon: <Info size={18} /> },
+    { name: "Contact", href: "/contact", icon: <Phone size={18} /> },
   ];
 
   return (
@@ -31,6 +30,7 @@ const Navbar = () => {
       <div className="md:mx-24 px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <div className="hidden md:flex w-full items-center justify-between">
+            {/* Logo */}
             <div className="w-[250px] flex justify-start">
               <Link href="/">
                 <Image
@@ -44,6 +44,7 @@ const Navbar = () => {
               </Link>
             </div>
 
+            {/* Menu Items */}
             <div className="flex justify-center space-x-10 text-white font-medium">
               {menuItems.map((item) => (
                 <Link
@@ -57,24 +58,25 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {/* Add Product only on client after mount */}
-              {mounted && session && session.user.role === "vendor" &&  (
+              {/* Vendor Add Product */}
+              {mounted && session && session.user.role === "vendor" && (
                 <Link
                   href="/products/addProduct"
                   className="flex items-center gap-1 text-white hover:text-black transition"
                 >
-                  <FiPlusCircle /> Add Product
+                  <PlusCircle size={18} /> Add Product
                 </Link>
               )}
             </div>
 
+            {/* Right Side */}
             <div className="w-[250px] flex items-center justify-end space-x-6">
               {mounted && (
                 <Link
                   href="/cart"
                   className="flex items-center gap-2 text-white hover:text-black transition"
                 >
-                  <FiShoppingCart size={24} color="black" /> ({cartItems.length})
+                  <ShoppingCart size={24} color="black" /> ({cartItems.length})
                 </Link>
               )}
 
@@ -101,12 +103,13 @@ const Navbar = () => {
               <Image src="/image/logo.png" alt="Logo" width={60} height={60} className="rounded-full" priority />
             </Link>
             <button onClick={() => setIsOpen(!isOpen)} className="text-white">
-              {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+              {isOpen ? <LucideX size={24} /> : <LucideMenu size={24} />}
             </button>
           </div>
         </div>
       </div>
 
+      {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden bg-gradient-to-r from-green-500 via-green-600 to-green-700 px-4 pt-4 pb-6 space-y-3 text-white">
           {menuItems.map((item) => (
@@ -115,15 +118,15 @@ const Navbar = () => {
             </Link>
           ))}
 
-          {mounted && session && session.user.role === "vendor" &&  (
+          {mounted && session && session.user.role === "vendor" && (
             <Link href="/products/addProduct" className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition" onClick={() => setIsOpen(false)}>
-              <FiPlusCircle /> Add Product
+              <PlusCircle size={18} /> Add Product
             </Link>
           )}
 
           {mounted && (
             <Link href="/cart" className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition">
-              <FaCartShopping /> Cart({cartItems.length})
+              <ShoppingCart size={24} /> Cart({cartItems.length})
             </Link>
           )}
 
@@ -142,3 +145,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

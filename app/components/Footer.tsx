@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaFacebookF, FaTwitter, FaInstagram, FaPinterestP, FaRegEnvelope } from 'react-icons/fa';
+import { FaFacebookF, FaTwitter, FaInstagram, FaPinterestP, } from 'react-icons/fa';
 import { SlLocationPin, SlPhone } from 'react-icons/sl';
 
 const Footer = () => {

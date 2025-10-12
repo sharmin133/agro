@@ -1,19 +1,21 @@
-import { FiRefreshCcw, FiTruck, FiMapPin } from "react-icons/fi";
+"use client";
+
+import { RefreshCcw, Truck, MapPin } from "lucide-react";
 
 const FeatureBatches = () => {
   const features = [
     {
-      icon: <FiRefreshCcw />,
+      icon: <RefreshCcw size={24} className="text-green-700" />,
       title: "Return Policy",
       description: "Easy returns within 30 days",
     },
     {
-      icon: <FiTruck />,
+      icon: <Truck size={24} className="text-green-700" />,
       title: "Free Shipping",
       description: "On all orders over $45",
     },
     {
-      icon: <FiMapPin />,
+      icon: <MapPin size={24} className="text-green-700" />,
       title: "Store Locator",
       description: "Find your nearest store",
     },
@@ -27,7 +29,7 @@ const FeatureBatches = () => {
           className="relative bg-gradient-to-b from-white to-green-100 border border-transparent rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center shadow-md transition transform hover:scale-105 hover:shadow-2xl hover:border-green-400 w-full max-w-xs"
         >
           {/* Icon with circular background */}
-          <div className="bg-green-200 rounded-full p-2 sm:p-3 mb-2 sm:mb-3 text-green-700 text-2xl sm:text-3xl flex items-center justify-center shadow-inner">
+          <div className="bg-green-200 rounded-full p-2 sm:p-3 mb-2 sm:mb-3 flex items-center justify-center shadow-inner">
             {feature.icon}
           </div>
           <h3 className="font-bold text-black text-base sm:text-lg mb-1">{feature.title}</h3>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FaStar } from "react-icons/fa6";
+import { Star } from "lucide-react"; 
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
 
@@ -23,7 +23,7 @@ const FeaturedProduct = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const products = await getProducts(); // now typed correctly
+      const products = await getProducts(); 
       setFeaturedProducts(products?.slice(0, 8) || []);
     };
     fetchProducts();
@@ -61,10 +61,10 @@ const FeaturedProduct = () => {
 
                 <div className="flex items-center gap-1">
                   {Array.from({ length: product.rating }, (_, i) => (
-                    <FaStar key={i} className="text-yellow-400" />
+                    <Star key={i} size={16} className="text-yellow-400" fill="currentColor" />
                   ))}
                   {Array.from({ length: 5 - product.rating }, (_, i) => (
-                    <FaStar key={i + product.rating} className="text-gray-300" />
+                    <Star key={i + product.rating} size={16} className="text-gray-300" />
                   ))}
                 </div>
 

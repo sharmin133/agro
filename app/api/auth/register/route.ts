@@ -1,8 +1,7 @@
-// app/api/auth/register/route.ts
 import { Role } from "@/app/generated/prisma";
 import prisma from "@/app/lib/prisma";
 import bcrypt from "bcryptjs";
-
+import FormData from "form-data"; // install: npm install form-data
 
 export const POST = async (req: Request) => {
   try {
@@ -12,7 +11,6 @@ export const POST = async (req: Request) => {
       return new Response(JSON.stringify({ error: "Missing fields" }), { status: 400 });
     }
 
-    // Optional: validate role value
     if (!["customer", "vendor"].includes(role)) {
       return new Response(JSON.stringify({ error: "Invalid role" }), { status: 400 });
     }
@@ -24,26 +22,33 @@ export const POST = async (req: Request) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    let imageUrl = "";
+    let imageUrl: string | null = null;
+
     if (imageBase64) {
       const form = new FormData();
       form.append("image", imageBase64);
 
-      const res = await fetch(
-        `https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API_KEY}`,
-        { method: "POST", body: form }
-      );
+     const res = await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API_KEY}`, {
+    method: "POST",
+    body: form as any, 
+    headers: form.getHeaders(),
+  });
+
       const imgData = await res.json();
-      imageUrl = imgData.data.url;
+
+      if (imgData.success && imgData.data?.url) {
+        imageUrl = imgData.data.url;
+      } else {
+        console.error("Image upload failed:", imgData);
+      }
     }
 
-    // ✅ Create user with enum role
     const user = await prisma.user.create({
       data: {
         name,
         email,
         hashedPassword,
-        image: imageUrl,
+        image: imageUrl, 
         role: role === "customer" ? Role.customer : Role.vendor,
       },
     });

@@ -11,7 +11,7 @@ export const authOptions: AuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials): Promise<any> {
         if (!credentials?.email || !credentials?.password) return null;
 
         const user = await prisma.user.findUnique({
@@ -28,14 +28,14 @@ export const authOptions: AuthOptions = {
           id: user.id,
           name: user.name,
           email: user.email,
+          image: user.image || undefined,
           role: user.role,
-        };
+        } as const;
       },
     }),
   ],
 
   session: { strategy: "jwt" },
-
   pages: { signIn: "/login" },
 
   callbacks: {
@@ -43,15 +43,16 @@ export const authOptions: AuthOptions = {
       if (user) {
         token.id = user.id;
         token.role = user.role;
+        token.image = user.image || token.image;
       }
       return token;
     },
-
     async session({ session, token }) {
       session.user = {
         ...session.user,
         id: token.id as string,
         role: token.role as "customer" | "vendor",
+        image: token.image as string,
       };
       return session;
     },

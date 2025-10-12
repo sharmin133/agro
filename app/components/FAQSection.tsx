@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HiOutlineMinus, HiOutlinePlus } from "react-icons/hi";
+import { Plus, Minus } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -13,7 +13,6 @@ const faqs: FAQItem[] = [
     question: "What steps do I need to follow to create a new account on your platform?",
     answer: "To create an account, click the Sign Up button on the top-right corner, enter your name, email, and password, and then verify your email. Once confirmed, you can log in and start exploring our products immediately.",
   },
-
   {
     question: "How can I browse products and add them to my shopping cart?",
     answer: "Browse through our shop and select a product you like. On the product detail page, choose the quantity and click the 'Add to Cart' button. You must be logged in to add items. You can view your cart anytime to update quantities or remove items.",
@@ -30,13 +29,10 @@ const faqs: FAQItem[] = [
     question: "Do you offer a refund or exchange policy, and what are the conditions?",
     answer: "Yes, we have a 30-day refund and exchange policy. If your product arrives damaged or not as described, contact our support within 30 days with your order details and photos for assistance.",
   },
-
-
   {
     question: "Are there any special instructions for using promo codes or discounts on my purchase?",
     answer: "Yes! During checkout, enter the promo code in the designated field. Discounts are applied instantly. Make sure the promo code is valid and hasn’t expired. Only one promo code can be used per order.",
   },
-
 ];
 
 const FAQSection = () => {
@@ -59,8 +55,8 @@ const FAQSection = () => {
               className="w-full flex justify-between items-center text-left text-green-700 text-lg font-medium py-3 hover:text-green-900 transition"
             >
               {faq.question}
-              <span className="ml-4 text-2xl">
-                {activeIndex === index ? <HiOutlineMinus /> : <HiOutlinePlus />}
+              <span className="ml-4">
+                {activeIndex === index ? <Minus size={20} /> : <Plus size={20} />}
               </span>
             </button>
             <div
