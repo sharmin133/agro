@@ -5,12 +5,12 @@ import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
-
 export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [image, setImage] = useState<File | null>(null);
+  const [role, setRole] = useState<"customer" | "vendor">("customer"); // Updated role
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
 
@@ -26,31 +26,32 @@ export default function RegisterPage() {
       reader.onerror = (err) => reject(err);
     });
 
- const handleSubmit = async (e: FormEvent) => {
-  e.preventDefault();
-  setMessage(""); setIsSuccess(null);
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setMessage(""); 
+    setIsSuccess(null);
 
-  try {
-    let imageBase64: string | undefined;
-    if (image) imageBase64 = await fileToBase64(image);
+    try {
+      let imageBase64: string | undefined;
+      if (image) imageBase64 = await fileToBase64(image);
 
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, imageBase64 }),
-    });
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password, role, imageBase64 }),
+      });
 
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Registration failed");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Registration failed");
 
-     toast.success("Registration successful!");
-    setIsSuccess(true);
-    setName(""); setEmail(""); setPassword(""); setImage(null);
-  } catch (err: any) {
-    setMessage(err.message);
-    setIsSuccess(false);
-  }
-};
+      toast.success("Registration successful!");
+      setIsSuccess(true);
+      setName(""); setEmail(""); setPassword(""); setImage(null); setRole("customer");
+    } catch (err: any) {
+      setMessage(err.message);
+      setIsSuccess(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-green-100 px-6">
@@ -87,6 +88,16 @@ export default function RegisterPage() {
           onChange={handleFileChange}
           className="border rounded px-3 py-2 focus:outline-green-500"
         />
+
+        {/* Role Selection */}
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value as "customer" | "vendor")}
+          className="border rounded px-3 py-2 focus:outline-green-500"
+        >
+          <option value="customer">Customer</option>
+          <option value="vendor">Vendor</option>
+        </select>
 
         <button className="bg-green-700 text-white py-2 rounded hover:bg-green-900 transition">
           Register

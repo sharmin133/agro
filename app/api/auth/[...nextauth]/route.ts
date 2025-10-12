@@ -24,8 +24,12 @@ export const authOptions: AuthOptions = {
           : false;
         if (!isValid) return null;
 
-        // ✅ Return must include id, name, email
-        return { id: user.id, name: user.name, email: user.email };
+        return {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role, // ✅ TS now knows about this role
+        };
       },
     }),
   ],
@@ -36,18 +40,18 @@ export const authOptions: AuthOptions = {
 
   callbacks: {
     async jwt({ token, user }) {
-      // ✅ Persist user id inside JWT on initial sign in
       if (user) {
         token.id = user.id;
+        token.role = user.role;
       }
       return token;
     },
 
     async session({ session, token }) {
-      // ✅ Always ensure session.user exists
       session.user = {
         ...session.user,
         id: token.id as string,
+        role: token.role as "customer" | "vendor",
       };
       return session;
     },

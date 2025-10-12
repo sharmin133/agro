@@ -62,12 +62,13 @@ const CartPage = () => {
   if (!session) return <p>Loading user...</p>;
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-6">Your Cart</h1>
+    
+      <div className="p-8 md:mx-24">
+      <h1 className="text-3xl text-green-900 font-bold mb-6">Your Cart</h1>
       {cartItems.length === 0 ? (
         <p>No items in cart.</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className=" overflow-x-auto">
           <table className="min-w-full border border-green-200 rounded-md">
             <thead className="bg-green-100">
               <tr>
@@ -106,6 +107,7 @@ const CartPage = () => {
         </div>
       )}
     </div>
+    
   );
 };
 

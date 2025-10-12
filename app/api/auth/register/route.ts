@@ -1,15 +1,22 @@
+// app/api/auth/register/route.ts
+import { Role } from "@/app/generated/prisma";
 import prisma from "@/app/lib/prisma";
 import bcrypt from "bcryptjs";
 
+
 export const POST = async (req: Request) => {
   try {
-    const { name, email, password, imageBase64 } = await req.json();
+    const { name, email, password, imageBase64, role } = await req.json();
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !role) {
       return new Response(JSON.stringify({ error: "Missing fields" }), { status: 400 });
     }
 
-    // Check if email already exists
+    // Optional: validate role value
+    if (!["customer", "vendor"].includes(role)) {
+      return new Response(JSON.stringify({ error: "Invalid role" }), { status: 400 });
+    }
+
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
       return new Response(JSON.stringify({ error: "Email already registered" }), { status: 400 });
@@ -30,8 +37,15 @@ export const POST = async (req: Request) => {
       imageUrl = imgData.data.url;
     }
 
+    // ✅ Create user with enum role
     const user = await prisma.user.create({
-      data: { name, email, hashedPassword, image: imageUrl },
+      data: {
+        name,
+        email,
+        hashedPassword,
+        image: imageUrl,
+        role: role === "customer" ? Role.customer : Role.vendor,
+      },
     });
 
     return new Response(JSON.stringify({ user }), { status: 200 });
@@ -40,4 +54,3 @@ export const POST = async (req: Request) => {
     return new Response(JSON.stringify({ error: err.message || "Failed" }), { status: 500 });
   }
 };
-

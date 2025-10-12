@@ -1,6 +1,5 @@
 
 
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -98,7 +97,7 @@ const ProductDetailPage = () => {
   return (
     <section className="w-full min-h-screen py-8 px-4 md:px-12 lg:px-24">
       <div className="bg-white rounded-xl shadow-lg p-6 md:p-10 flex flex-col md:flex-row gap-6">
-        <div className="relative w-full md:w-1/2 h-80 rounded-lg overflow-hidden">
+        <div className="relative w-full md:w-1/2 h-64 sm:h-80 md:h-[400px] lg:h-[500px] rounded-lg  overflow-hidden">
           <Image src={product.image} alt={product.name} fill className="object-cover" />
         </div>
         <div className="md:w-1/2 flex flex-col gap-4">
@@ -118,14 +117,14 @@ const ProductDetailPage = () => {
           <div className="flex items-center gap-2 mt-4">
             <button
               onClick={decreaseQuantity}
-              className="px-3 py-1 bg-green-600 text-white rounded"
+              className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-800"
             >
               -
             </button>
             <span className="px-3 py-1 border rounded">{quantity}</span>
             <button
               onClick={increaseQuantity}
-              className="px-3 py-1 bg-green-600 text-white rounded"
+              className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-800"
             >
               +
             </button>
@@ -133,7 +132,7 @@ const ProductDetailPage = () => {
 
           <button
             onClick={handleAddToCart}
-            className="mt-4 bg-green-600 text-white py-2 px-4 rounded"
+            className="mt-4 bg-green-600 text-white py-2 px-4 rounded hover:bg-green-800"
           >
             Add to Cart
           </button>
