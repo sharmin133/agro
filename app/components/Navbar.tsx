@@ -32,10 +32,10 @@ const { cartItems } = useCart();
             <div className="w-[250px]  flex justify-start">
               <Link href="/">
                 <Image
-                  src="/image/logoAgro.png"
+                  src="/image/zettaAgro.png"
                   alt="Logo"
-                  width={80}
-                  height={80}
+                  width={96}
+                  height={96}
                   className="rounded-full"
                   priority
                 />

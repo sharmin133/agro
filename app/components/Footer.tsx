@@ -28,7 +28,14 @@ const Footer = () => {
           {/* Column 1 */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <Image src="/image/logo.png" alt="Logo" width={80} height={80} />
+               <Image
+                                src="/image/zettaAgro.png"
+                                alt="Logo"
+                                width={96}
+                                height={96}
+                                className="rounded-full"
+                                priority
+                              />
             </div>
             <p className="text-sm leading-relaxed mb-6">
              Cultivating innovation and technology to build a sustainable and connected future.

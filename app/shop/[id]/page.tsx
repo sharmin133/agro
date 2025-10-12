@@ -31,7 +31,8 @@ const ProductDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
 const { data: session } = useSession();
-  const userId = "currentUserId"; // TODO: replace with logged-in user id
+  const userId = "currentUserId"; 
+
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -61,10 +62,11 @@ const handleAddToCart = async () => {
 
   try {
     const res = await fetch("/api/cart/add", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productId: product.id, quantity }),
-    });
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ productId: product.id, quantity }),
+  credentials: "include", // <-- THIS IS THE KEY
+});
 
     const data = await res.json();
 
@@ -108,6 +110,7 @@ const handleAddToCart = async () => {
             src={product.image}
             alt={product.name}
             fill
+            
             className="object-cover object-center rounded-lg"
           />
         </div>
