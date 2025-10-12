@@ -5,6 +5,7 @@ import FeaturesShop from "./components/FeaturesShop";
 import FeaturedProduct from "./components/FeaturesProduct";
 import FeaturesOffer from "./components/FeaturesOffer";
 import PeopleSay from "./components/PeopleSay";
+import FAQSection from "./components/FAQSection";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
 <FeaturesShop/>
 <FeaturedProduct/>
 <PeopleSay/>
+<FAQSection/>
 
   </div>
   );
