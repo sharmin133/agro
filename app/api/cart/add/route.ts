@@ -1,4 +1,4 @@
-// app/api/cart/add/route.ts
+
 import prisma from "@/app/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
