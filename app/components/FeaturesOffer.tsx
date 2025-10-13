@@ -48,7 +48,7 @@ const FeaturesOffer = () => {
 
   return (
     <section className="w-full py-16 bg-gradient-to-r from-green-200 via-green-50 to-green-200">
-      <div className=" mx-24 px-6">
+      <div className=" md:mx-24 px-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-green-800 mb-12 text-center">
           Special Offer - Today’s Hot Deals
         </h2>
@@ -76,7 +76,7 @@ const FeaturesOffer = () => {
 
                   <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
-                      <Star key={i} className="text-yellow-400"  />
+                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
                     ))}
                     {Array.from({ length: 5 - product.rating }).map((_, i) => (
                       <Star key={i + product.rating} className="text-gray-300" />

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaStar } from "react-icons/fa6";
+import { Star } from "lucide-react"; 
 import { getProducts } from "@/app/actions/getProductActions";
 
 interface Product {
@@ -161,14 +161,14 @@ export default function ShopPage() {
                   <h2 className="text-lg font-semibold text-green-800">
                     {product.name}
                   </h2>
-                  <p className="text-black font-bold">${product.price}</p>
+                  <p className="text-green-700 font-bold">${product.price}</p>
 
-                  <div className="flex text-green-600">
-                    {Array.from({ length: product.rating }, (_, i) => (
-                      <FaStar key={i} />
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: product.rating }).map((_, i) => (
+                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
                     ))}
-                    {Array.from({ length: 5 - product.rating }, (_, i) => (
-                      <FaStar key={i + product.rating} className="text-gray-300" />
+                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                      <Star key={i + product.rating} className="text-gray-300" />
                     ))}
                   </div>
 

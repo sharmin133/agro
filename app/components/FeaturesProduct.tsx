@@ -59,14 +59,14 @@ const FeaturedProduct = () => {
                 <p className="text-green-700 font-bold text-lg">${product.price}</p>
                 <p className="text-sm text-gray-500">{product.category.name}</p>
 
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: product.rating }, (_, i) => (
-                    <Star key={i} size={16} className="text-yellow-400" fill="currentColor" />
-                  ))}
-                  {Array.from({ length: 5 - product.rating }, (_, i) => (
-                    <Star key={i + product.rating} size={16} className="text-gray-300" />
-                  ))}
-                </div>
+              <div className="flex items-center gap-1">
+                    {Array.from({ length: product.rating }).map((_, i) => (
+                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
+                    ))}
+                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                      <Star key={i + product.rating} className="text-gray-300" />
+                    ))}
+                  </div>
 
                 <Link
                   href={`/shop/${product.id}`}

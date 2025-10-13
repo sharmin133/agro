@@ -100,7 +100,7 @@ const Navbar = () => {
           {/* Mobile */}
           <div className="md:hidden flex w-full justify-between items-center">
             <Link href="/">
-              <Image src="/image/logo.png" alt="Logo" width={60} height={60} className="rounded-full" priority />
+              <Image src="/image/zettaAgro.png" alt="Logo" width={60} height={60} className="rounded-full" priority />
             </Link>
             <button onClick={() => setIsOpen(!isOpen)} className="text-white">
               {isOpen ? <LucideX size={24} /> : <LucideMenu size={24} />}

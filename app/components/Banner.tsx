@@ -25,7 +25,7 @@ const Banner = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-3xl md:text-5xl lg:text-6xl font-bold text-green-200 drop-shadow-lg mb-4"
         >
-          Fresh & Organic Produce
+          Pure, Fresh & Naturally Grown
         </motion.h1>
 
         {/* Animated Paragraph */}

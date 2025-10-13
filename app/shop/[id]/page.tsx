@@ -6,12 +6,13 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { FaStar } from "react-icons/fa6";
+
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { getProductById } from "@/app/actions/getProductActions";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/app/context/CartContext";
+import { Star } from "lucide-react";
 
 interface ProductType {
   id: number;
@@ -110,17 +111,17 @@ const ProductDetailPage = () => {
         </div>
         <div className="md:w-1/2 flex flex-col gap-4">
           <h1 className="text-3xl font-bold">{product.name}</h1>
-          <p className="text-xl font-bold">${product.price}</p>
-          <div className="flex items-center gap-1 text-yellow-400">
-            {Array.from({ length: product.rating }).map((_, i) => (
-              <FaStar key={i} />
-            ))}
-            {Array.from({ length: 5 - product.rating }).map((_, i) => (
-              <FaStar key={i} className="text-gray-300" />
-            ))}
-          </div>
-          <p>Category: {product.category.name}</p>
-          <p>{product.description}</p>
+          <p className="text-xl text-green-700 font-bold">${product.price}</p>
+         <div className="flex items-center gap-1">
+                    {Array.from({ length: product.rating }).map((_, i) => (
+                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
+                    ))}
+                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                      <Star key={i + product.rating} className="text-gray-300" />
+                    ))}
+                  </div>
+          <p className="text-lg">Category: {product.category.name}</p>
+          <p className="text-lg">{product.description}</p>
 
           <div className="flex items-center gap-2 mt-4">
             <button
