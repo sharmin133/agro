@@ -86,10 +86,13 @@ export default function AddProductPage() {
       // reset form
       setFormData({ name: "", price: "", description: "", rating: "", categoryId: "" });
       setImage(null);
-    } catch (err: any) {
-      console.error(err);
-      toast.error(err.message || "Failed to add product");
-    }
+    } catch (err: unknown) {
+  if (err instanceof Error) {
+    toast.error(err.message);
+  } else {
+    toast.error("Failed to add product");
+  }
+}
   };
 
   return (

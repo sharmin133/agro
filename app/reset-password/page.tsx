@@ -1,15 +1,19 @@
 "use client";
+export const dynamic = "force-dynamic";
 
-import { useState, FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useEffect, FormEvent } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const searchParams = useSearchParams();
-  const token = searchParams.get("token");
+  const [token, setToken] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setToken(params.get("token"));
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -26,7 +30,7 @@ export default function ResetPasswordPage() {
       const data = await res.json();
       if (res.ok) toast.success(data.message);
       else toast.error(data.error || "Failed to reset password");
-    } catch (err) {
+    } catch {
       toast.error("Failed to reset password");
     } finally {
       setLoading(false);

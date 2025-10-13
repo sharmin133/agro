@@ -76,7 +76,7 @@ const FeaturesOffer = () => {
 
                   <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
-                      <Star key={i} className="text-yellow-400" />
+                      <Star key={i} className="text-yellow-400"  />
                     ))}
                     {Array.from({ length: 5 - product.rating }).map((_, i) => (
                       <Star key={i + product.rating} className="text-gray-300" />

@@ -36,9 +36,13 @@ const ProductDetailPage = () => {
       try {
         const productData = await getProductById(Number(id));
         setProduct(productData);
-      } catch (err: any) {
-        toast.error(err.message || "Failed to fetch product");
-      } finally {
+      }catch (err: unknown) {
+  if (err instanceof Error) {
+    toast.error(err.message);
+  } else {
+    toast.error("Failed to fetch product");
+  }
+} finally {
         setLoading(false);
       }
     };
@@ -80,9 +84,13 @@ const ProductDetailPage = () => {
       } else {
         Swal.fire("Error", data.error || "Failed to add", "error");
       }
-    } catch (err: any) {
-      Swal.fire("Error", err.message || "Failed to add", "error");
-    }
+    } catch (err: unknown) {
+  if (err instanceof Error) {
+    Swal.fire("Error", err.message, "error");
+  } else {
+    Swal.fire("Error", "Failed to add", "error");
+  }
+}
   };
 
   if (loading) return <p>Loading...</p>;

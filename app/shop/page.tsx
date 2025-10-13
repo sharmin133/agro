@@ -44,7 +44,7 @@ export default function ShopPage() {
 
   // Filtering + sorting
   useEffect(() => {
-    let filtered = products.filter(
+    const filtered = products.filter(
       (p) =>
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
         p.price >= priceRange[0] &&

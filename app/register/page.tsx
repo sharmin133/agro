@@ -47,10 +47,14 @@ export default function RegisterPage() {
       toast.success("Registration successful!");
       setIsSuccess(true);
       setName(""); setEmail(""); setPassword(""); setImage(null); setRole("customer");
-    } catch (err: any) {
-      setMessage(err.message);
-      setIsSuccess(false);
-    }
+    }catch (err: unknown) {
+  if (err instanceof Error) {
+    setMessage(err.message);
+  } else {
+    setMessage("Registration failed");
+  }
+  setIsSuccess(false);
+}
   };
 
   return (
