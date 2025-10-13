@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react"; 
+import { TbCoinTaka} from "react-icons/tb";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
 
@@ -56,8 +57,8 @@ const FeaturedProduct = () => {
 
               <div className="p-5 flex flex-col gap-3">
                 <h3 className="text-lg font-bold text-black">{product.name}</h3>
-                <p className="text-green-700 font-bold text-lg">${product.price}</p>
-                <p className="text-sm text-gray-500">{product.category.name}</p>
+                <p className="text-green-700 font-bold text-lg items-center gap-2 flex"><span><TbCoinTaka /></span> <span>{product.price}</span></p>
+               
 
               <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
@@ -76,7 +77,7 @@ const FeaturedProduct = () => {
                 </Link>
               </div>
 
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-green-400 to-green-600 rounded-full"></div>
+             
             </div>
           ))}
         </div>

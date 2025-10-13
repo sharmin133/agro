@@ -85,9 +85,7 @@ const Navbar = () => {
                   <Link href="/login" className="px-4 py-2 border border-white rounded hover:bg-white hover:text-black transition">
                     Login
                   </Link>
-                  <Link href="/register" className="px-4 py-2 bg-green-600 text-white rounded hover:bg-white hover:text-black transition">
-                    Register
-                  </Link>
+                
                 </>
               ) : (
                 <button onClick={() => signOut()} className="px-4 py-2 bg-white text-black rounded hover:bg-green-900 transition">
@@ -133,7 +131,7 @@ const Navbar = () => {
           {!session ? (
             <>
               <Link href="/login" className="block px-3 py-2 border border-white rounded hover:bg-white hover:text-black transition">Login</Link>
-              <Link href="/register" className="block px-3 py-2 bg-green-400 text-white rounded hover:bg-green-300 hover:text-black transition">Register</Link>
+              
             </>
           ) : (
             <button onClick={() => signOut()} className="block w-auto px-3 py-2 bg-white text-black rounded hover:bg-green-900 transition">Logout</button>

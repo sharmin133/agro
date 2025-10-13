@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react"; 
 import { getProducts } from "@/app/actions/getProductActions";
+import { TbCoinTaka } from "react-icons/tb";
 
 interface Product {
   id: number;
@@ -18,18 +19,17 @@ interface Product {
   };
 }
 
-const PRODUCTS_PER_PAGE = 9;
+const PRODUCTS_PER_PAGE = 12;
 
 export default function ShopPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("");
-  const [priceRange, setPriceRange] = useState([0, 10000]);
+  const [priceRange, setPriceRange] = useState([0, 1000]);
   const [categoryFilter, setCategoryFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch products from server action
   useEffect(() => {
     const fetchProducts = async () => {
       const data = await getProducts();
@@ -39,10 +39,8 @@ export default function ShopPage() {
     fetchProducts();
   }, []);
 
-  // Categories for filter
   const categories = [...new Set(products.map((p) => p.category.name))];
 
-  // Filtering + sorting
   useEffect(() => {
     const filtered = products.filter(
       (p) =>
@@ -69,119 +67,128 @@ export default function ShopPage() {
     <section className="w-full min-h-screen bg-gray-50 py-12">
       <div className="mx-6 md:mx-24 px-6">
         <h1 className="text-3xl md:text-5xl font-bold text-green-700 mb-8 text-center">
-          Fresh from Us
+          Fresh From Us
         </h1>
 
-        {/* Search + Sort */}
+        {/* Top Filter Row */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          {/* Search */}
           <input
             type="text"
             placeholder="Search products..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-green-600"
+            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/3 focus:outline-none focus:ring-2 focus:ring-green-600"
           />
 
+          {/* Sort */}
           <select
             value={sortOption}
             onChange={(e) => setSortOption(e.target.value)}
-            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/4 focus:outline-none focus:ring-2 focus:ring-green-600"
+            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/3 focus:outline-none focus:ring-2 focus:ring-green-600"
           >
             <option value="">Sort By</option>
             <option value="lowToHigh">Price: Low to High</option>
             <option value="highToLow">Price: High to Low</option>
           </select>
-        </div>
 
-        {/* Main Content */}
-        <div className="flex flex-col md:flex-row gap-6">
-          {/* Sidebar */}
-          <aside className="md:w-1/4 bg-white p-5 rounded-xl shadow-md flex-shrink-0 border border-gray-200">
-            <h2 className="text-green-700 font-semibold mb-2">Price Range</h2>
-            <p className="mb-2 text-gray-600">${priceRange[0]} - ${priceRange[1]}</p>
+              {/* Price Range */}
+          <div className="flex items-center gap-2 px-4 py-2 rounded-md w-ful border-1 border-green-500 md:w-1/3">
+          <p>Price</p>
+            <span className="text-green-700 font-medium flex items-center gap-1">
+              <TbCoinTaka /> 0
+            </span>
             <input
               type="range"
               min={0}
-              max={10000}
+              max={1000}
               value={priceRange[1]}
               onChange={(e) => setPriceRange([0, Number(e.target.value)])}
-              className="w-full mb-4 accent-green-600"
+              className="w-full accent-green-600"
             />
-
-            <h2 className="text-green-700 font-semibold mb-2">Categories</h2>
-            <div className="flex flex-col gap-2">
-              <button
-                onClick={() => setCategoryFilter("")}
-                className={`px-3 py-1 rounded-md border text-sm transition ${
-                  categoryFilter === ""
-                    ? "bg-green-700 text-white"
-                    : "bg-white text-green-700 hover:bg-green-100"
-                }`}
-              >
-                All
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-3 py-1 rounded-md border text-sm transition ${
-                    categoryFilter === cat
-                      ? "bg-green-700 text-white"
-                      : "bg-white text-green-700 hover:bg-green-100"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </aside>
-
-          {/* Product Grid */}
-          <div className="md:w-3/4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {displayedProducts.length === 0 && (
-              <p className="text-center col-span-full text-green-700 font-semibold">
-                No products found.
-              </p>
-            )}
-            {displayedProducts.map((product) => (
-              <div
-                key={product.id}
-                className="bg-white shadow-lg rounded-xl overflow-hidden flex flex-col border border-gray-200 hover:shadow-xl transition"
-              >
-                <div className="relative w-full h-64">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-cover object-center"
-                  />
-                </div>
-
-                <div className="p-4 flex flex-col gap-2">
-                  <h2 className="text-lg font-semibold text-green-800">
-                    {product.name}
-                  </h2>
-                  <p className="text-green-700 font-bold">${product.price}</p>
-
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: product.rating }).map((_, i) => (
-                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
-                    ))}
-                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
-                      <Star key={i + product.rating} className="text-gray-300" />
-                    ))}
-                  </div>
-
-                  <Link
-                    href={`/shop/${product.id}`}
-                    className="mt-3 inline-block bg-green-700 text-white py-2 px-4 rounded-md shadow-md hover:bg-black transition text-center"
-                  >
-                    More Details
-                  </Link>
-                </div>
-              </div>
-            ))}
+            <span className="text-green-700 font-medium flex items-center gap-1">
+              <TbCoinTaka /> {priceRange[1]}
+            </span>
           </div>
+
+
+        </div>
+
+        {/* Category Buttons */}
+        <div className="flex flex-wrap gap-2 mb-8 justify-center">
+          <button
+            onClick={() => setCategoryFilter("")}
+            className={`px-3 py-1 rounded-md border text-sm transition ${
+              categoryFilter === ""
+                ? "bg-green-700 text-white"
+                : "bg-white text-green-700 hover:bg-green-100"
+            }`}
+          >
+            All
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setCategoryFilter(cat)}
+              className={`px-3 py-1 rounded-md border text-sm transition ${
+                categoryFilter === cat
+                  ? "bg-green-700 text-white"
+                  : "bg-white text-green-700 hover:bg-green-100"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-1  md:grid-cols-4 gap-6">
+          {displayedProducts.length === 0 && (
+            <p className="text-center col-span-full text-green-700 font-semibold">
+              No products found.
+            </p>
+          )}
+          {displayedProducts.map((product) => (
+            <div
+              key={product.id}
+              className="bg-white shadow-lg rounded-xl overflow-hidden flex flex-col border border-gray-200 hover:shadow-xl transition"
+            >
+              <div className="relative w-full h-64">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  priority
+                  className="object-cover object-center"
+                />
+              </div>
+
+              <div className="p-4 flex flex-col gap-2">
+                <h2 className="text-lg font-semibold text-green-800">
+                  {product.name}
+                </h2>
+                <p className="text-green-700 font-bold text-lg items-center gap-2 flex">
+                  <TbCoinTaka /> {product.price}
+                </p>
+
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: product.rating }).map((_, i) => (
+                    <Star key={i} className="text-yellow-400" fill="currentColor"  />
+                  ))}
+                  {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                    <Star key={i + product.rating} className="text-gray-300" />
+                  ))}
+                </div>
+
+                <Link
+                  href={`/shop/${product.id}`}
+                 className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700 hover:text-black transition text-center font-semibold"
+                >
+                  More Details
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Pagination */}

@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -64,7 +65,7 @@ export default function LoginPage() {
       <ToastContainer position="top-center" />
       {!otpSent ? (
         <form onSubmit={handleLogin} className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-4">
-          <h2 className="text-2xl font-bold text-green-700 text-center">Login</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-green-700 text-center">Login</h2>
           <input
             type="email"
             placeholder="Email"
@@ -81,12 +82,21 @@ export default function LoginPage() {
             required
             className="border rounded px-3 py-2 focus:outline-green-500"
           />
+
+          <a href="/forgot-password" className="text-sm text-green-700 hover:underline text-right">
+            Forgot password?
+          </a>
           <button type="submit" className="bg-green-700 text-white py-2 rounded hover:bg-green-900 transition">
             Login
           </button>
-          <a href="/forgot-password" className="text-sm text-green-700 hover:underline text-center">
-            Forgot password?
-          </a>
+
+           <p className="mt-4 text-lg text-center text-black">
+          New to this site?{' '}
+          <Link href="/register" className="text-red-600 underline hover:text-red-800">
+            Register
+          </Link>
+        </p>
+          
         </form>
       ) : (
         <form onSubmit={handleVerifyOtp} className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-4">
@@ -103,7 +113,10 @@ export default function LoginPage() {
             Verify OTP
           </button>
         </form>
+        
       )}
+
+      
     </div>
   );
 }

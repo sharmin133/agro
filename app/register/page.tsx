@@ -4,6 +4,7 @@ import { useState, ChangeEvent, FormEvent } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import Link from "next/link";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -61,7 +62,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-green-100 px-6">
       <ToastContainer position="top-center" autoClose={3000} />
       <form onSubmit={handleSubmit} className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-700 text-center">Register</h2>
+        <h2 className="text-3xl md:text-5xl font-bold text-green-700 text-center">Register</h2>
 
         <input
           type="text"
@@ -106,6 +107,12 @@ export default function RegisterPage() {
         <button className="bg-green-700 text-white py-2 rounded hover:bg-green-900 transition">
           Register
         </button>
+           <p className="mt-4 text-lg text-center text-black">
+          Already have an account?{' '}
+          <Link href="/login" className="text-red-600 underline hover:text-red-800">
+            Login
+          </Link>
+        </p>
 
         {message && (
           <p className={`text-center mt-2 flex items-center justify-center gap-2 ${isSuccess ? "text-green-700" : "text-red-500"}`}>

@@ -18,7 +18,7 @@ const AboutUs = () => {
         </div>
 
         <div className="md:w-1/2 flex flex-col gap-6">
-          <h1 className="text-6xl font-extrabold text-black">
+          <h1 className="text-5xl font-extrabold text-black">
             About <span className="text-green-800">ZettaAgro</span>
           </h1>
           <p className="text-gray-700 text-lg md:text-xl leading-relaxed">

@@ -13,6 +13,7 @@ import { getProductById } from "@/app/actions/getProductActions";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/app/context/CartContext";
 import { Star } from "lucide-react";
+import { TbCoinTaka } from "react-icons/tb";
 
 interface ProductType {
   id: number;
@@ -111,7 +112,7 @@ const ProductDetailPage = () => {
         </div>
         <div className="md:w-1/2 flex flex-col gap-4">
           <h1 className="text-3xl font-bold">{product.name}</h1>
-          <p className="text-xl text-green-700 font-bold">${product.price}</p>
+            <p className="text-green-700 font-bold text-lg items-center gap-2 flex"><span><TbCoinTaka /></span> <span>{product.price}</span></p>
          <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
                       <Star key={i} className="text-yellow-400" fill="currentColor"  />
