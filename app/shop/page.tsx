@@ -6,6 +6,9 @@ import Link from "next/link";
 import { Star } from "lucide-react"; 
 import { getProducts } from "@/app/actions/getProductActions";
 import { TbCoinTaka } from "react-icons/tb";
+import { PiCurrencyInrDuotone } from "react-icons/pi";
+import { useCurrency } from "@/app/context/CurrencyContext"; // Use context
+import { FaDollarSign } from "react-icons/fa";
 
 interface Product {
   id: number;
@@ -30,6 +33,16 @@ export default function ShopPage() {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
+  const { currency } = useCurrency(); // <-- Use currency context
+
+  // Conversion rates
+  const conversionRates: Record<string, number> = {
+    BDT: 1,
+    USD: 0.0082, 
+    INR: 0.73,   
+  };
+
+  // Fetch products
   useEffect(() => {
     const fetchProducts = async () => {
       const data = await getProducts();
@@ -41,6 +54,7 @@ export default function ShopPage() {
 
   const categories = [...new Set(products.map((p) => p.category.name))];
 
+  // Filter & sort products
   useEffect(() => {
     const filtered = products.filter(
       (p) =>
@@ -62,6 +76,14 @@ export default function ShopPage() {
     (currentPage - 1) * PRODUCTS_PER_PAGE,
     currentPage * PRODUCTS_PER_PAGE
   );
+
+  // Currency symbol
+  const getCurrencySymbol = () => {
+    if (currency === "BDT") return <TbCoinTaka />;
+    if (currency === "USD") return <FaDollarSign/>;
+    if (currency === "INR") return <PiCurrencyInrDuotone />;
+    return "";
+  };
 
   return (
     <section className="w-full min-h-screen bg-gray-50 py-12">
@@ -92,11 +114,11 @@ export default function ShopPage() {
             <option value="highToLow">Price: High to Low</option>
           </select>
 
-              {/* Price Range */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-md w-ful border-1 border-green-500 md:w-1/3">
-          <p>Price</p>
+          {/* Price Range */}
+          <div className="flex items-center gap-2 px-4 py-2 rounded-md w-full border border-green-500 md:w-1/3">
+            <p>Price</p>
             <span className="text-green-700 font-medium flex items-center gap-1">
-              <TbCoinTaka /> 0
+              {getCurrencySymbol()} 0
             </span>
             <input
               type="range"
@@ -107,11 +129,9 @@ export default function ShopPage() {
               className="w-full accent-green-600"
             />
             <span className="text-green-700 font-medium flex items-center gap-1">
-              <TbCoinTaka /> {priceRange[1]}
+              {getCurrencySymbol()} {(priceRange[1] * conversionRates[currency]).toFixed(2)}
             </span>
           </div>
-
-
         </div>
 
         {/* Category Buttons */}
@@ -119,9 +139,7 @@ export default function ShopPage() {
           <button
             onClick={() => setCategoryFilter("")}
             className={`px-3 py-1 rounded-md border text-sm transition ${
-              categoryFilter === ""
-                ? "bg-green-700 text-white"
-                : "bg-white text-green-700 hover:bg-green-100"
+              categoryFilter === "" ? "bg-green-700 text-white" : "bg-white text-green-700 hover:bg-green-100"
             }`}
           >
             All
@@ -131,9 +149,7 @@ export default function ShopPage() {
               key={cat}
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1 rounded-md border text-sm transition ${
-                categoryFilter === cat
-                  ? "bg-green-700 text-white"
-                  : "bg-white text-green-700 hover:bg-green-100"
+                categoryFilter === cat ? "bg-green-700 text-white" : "bg-white text-green-700 hover:bg-green-100"
               }`}
             >
               {cat}
@@ -142,7 +158,7 @@ export default function ShopPage() {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1  md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {displayedProducts.length === 0 && (
             <p className="text-center col-span-full text-green-700 font-semibold">
               No products found.
@@ -164,16 +180,14 @@ export default function ShopPage() {
               </div>
 
               <div className="p-4 flex flex-col gap-2">
-                <h2 className="text-lg font-semibold text-green-800">
-                  {product.name}
-                </h2>
+                <h2 className="text-lg font-semibold text-green-800">{product.name}</h2>
                 <p className="text-green-700 font-bold text-lg items-center gap-2 flex">
-                  <TbCoinTaka /> {product.price}
+                  {getCurrencySymbol()} {(product.price * conversionRates[currency]).toFixed(2)}
                 </p>
 
                 <div className="flex items-center gap-1">
                   {Array.from({ length: product.rating }).map((_, i) => (
-                    <Star key={i} className="text-yellow-400" fill="currentColor"  />
+                    <Star key={i} className="text-yellow-400" fill="currentColor" />
                   ))}
                   {Array.from({ length: 5 - product.rating }).map((_, i) => (
                     <Star key={i + product.rating} className="text-gray-300" />
@@ -182,7 +196,7 @@ export default function ShopPage() {
 
                 <Link
                   href={`/shop/${product.id}`}
-                 className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700 hover:text-black transition text-center font-semibold"
+                  className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700 hover:text-black transition text-center font-semibold"
                 >
                   More Details
                 </Link>
@@ -206,9 +220,7 @@ export default function ShopPage() {
               <button
                 key={i}
                 className={`px-3 py-1 rounded-md transition ${
-                  currentPage === i + 1
-                    ? "bg-black text-white"
-                    : "bg-green-700 text-white hover:bg-black"
+                  currentPage === i + 1 ? "bg-black text-white" : "bg-green-700 text-white hover:bg-black"
                 }`}
                 onClick={() => setCurrentPage(i + 1)}
               >

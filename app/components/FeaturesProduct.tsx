@@ -3,9 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react"; 
-import { TbCoinTaka} from "react-icons/tb";
+import { TbCoinTaka } from "react-icons/tb";
+import { PiCurrencyInrDuotone } from "react-icons/pi";
+import { FaDollarSign } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
+import { useCurrency } from "@/app/context/CurrencyContext";
 
 interface Product {
   id: number;
@@ -21,6 +24,21 @@ interface Product {
 
 const FeaturedProduct = () => {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const { currency } = useCurrency();
+
+  // Conversion rates
+  const conversionRates: Record<string, number> = {
+    BDT: 1,
+    USD: 0.0082,
+    INR: 0.73,
+  };
+
+  const getCurrencySymbol = () => {
+    if (currency === "BDT") return <TbCoinTaka />;
+    if (currency === "USD") return <FaDollarSign />;
+    if (currency === "INR") return <PiCurrencyInrDuotone />;
+    return "";
+  };
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -57,17 +75,19 @@ const FeaturedProduct = () => {
 
               <div className="p-5 flex flex-col gap-3">
                 <h3 className="text-lg font-bold text-black">{product.name}</h3>
-                <p className="text-green-700 font-bold text-lg items-center gap-2 flex"><span><TbCoinTaka /></span> <span>{product.price}</span></p>
-               
+                <p className="text-green-700 font-bold text-lg items-center gap-2 flex">
+                  {getCurrencySymbol()}{" "}
+                  {(product.price * conversionRates[currency]).toFixed(2)}
+                </p>
 
-              <div className="flex items-center gap-1">
-                    {Array.from({ length: product.rating }).map((_, i) => (
-                      <Star key={i} className="text-yellow-400" fill="currentColor"  />
-                    ))}
-                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
-                      <Star key={i + product.rating} className="text-gray-300" />
-                    ))}
-                  </div>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: product.rating }).map((_, i) => (
+                    <Star key={i} className="text-yellow-400" fill="currentColor" />
+                  ))}
+                  {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                    <Star key={i + product.rating} className="text-gray-300" />
+                  ))}
+                </div>
 
                 <Link
                   href={`/shop/${product.id}`}
@@ -76,8 +96,6 @@ const FeaturedProduct = () => {
                   More Details
                 </Link>
               </div>
-
-             
             </div>
           ))}
         </div>

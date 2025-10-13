@@ -9,6 +9,9 @@ import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
 import { TbCoinTaka } from "react-icons/tb";
+import { PiCurrencyInrDuotone } from "react-icons/pi";
+import { FaDollarSign } from "react-icons/fa";
+import { useCurrency } from "@/app/context/CurrencyContext";
 
 interface ProductType {
   id: number;
@@ -21,6 +24,14 @@ interface ProductType {
 
 const FeaturesOffer = () => {
   const [hotDeals, setHotDeals] = useState<ProductType[]>([]);
+  const { currency } = useCurrency();
+
+  // Conversion rates (update to match ShopPage)
+  const conversionRates: Record<string, number> = {
+    BDT: 1,
+    USD: 0.0082,
+    INR: 0.73,
+  };
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -29,6 +40,13 @@ const FeaturesOffer = () => {
     };
     fetchProducts();
   }, []);
+
+  const getCurrencySymbol = () => {
+    if (currency === "BDT") return <TbCoinTaka />;
+    if (currency === "USD") return <FaDollarSign />;
+    if (currency === "INR") return <PiCurrencyInrDuotone />;
+    return "";
+  };
 
   const settings = {
     dots: true,
@@ -74,24 +92,18 @@ const FeaturesOffer = () => {
                   <h3 className="text-base sm:text-lg font-bold text-black">
                     {product.name}
                   </h3>
-                     <p className="text-green-700 font-bold text-lg items-center gap-2 flex"><span><TbCoinTaka /></span> <span>{product.price}</span></p>
+                  <p className="text-green-700 font-bold text-lg items-center gap-2 flex">
+                    {getCurrencySymbol()}{" "}
+                    {(product.price * conversionRates[currency]).toFixed(2)}
+                  </p>
 
                   <div className="flex items-center gap-1">
                     {Array.from({ length: product.rating }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="text-yellow-400"
-                        fill="currentColor"
-                      />
+                      <Star key={i} className="text-yellow-400" fill="currentColor" />
                     ))}
-                    {Array.from({ length: 5 - product.rating }).map(
-                      (_, i) => (
-                        <Star
-                          key={i + product.rating}
-                          className="text-gray-300"
-                        />
-                      )
-                    )}
+                    {Array.from({ length: 5 - product.rating }).map((_, i) => (
+                      <Star key={i + product.rating} className="text-gray-300" />
+                    ))}
                   </div>
                 </div>
 
@@ -105,7 +117,7 @@ const FeaturesOffer = () => {
         {/* Custom Dot Styling */}
         <style jsx global>{`
           .slick-dots {
-            bottom: -64px !important; /* moved slightly lower */
+            bottom: -64px !important;
           }
           .slick-dots li {
             margin: 0 6px;
@@ -115,12 +127,12 @@ const FeaturesOffer = () => {
             height: 10px;
             padding: 0;
             border-radius: 50%;
-            background: #d1d5db; /* light gray default */
+            background: #d1d5db;
             border: none;
             transition: all 0.3s ease;
           }
           .slick-dots li.slick-active button {
-            background: #16a34a; /* green active dot */
+            background: #16a34a;
             transform: scale(1.2);
           }
           .slick-dots li button:before {
