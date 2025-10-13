@@ -53,7 +53,7 @@ const AboutUs = () => {
 
       {/* Features Cards */}
       <div className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl md:text-5xl font-bold text-green-700 mb-12 text-center">Why Choose ZettaAgro</h2>
+        <h2 className="text-3xl md:text-5xl font-bold text-green-700 mb-12 text-center"> <span className="text-3xl md:text-5xl font-bold mb-5 text-black drop-shadow-lg" >Why Choose</span> ZettaAgro</h2>
         <div className="grid md:grid-cols-3 gap-10">
           <div className="bg-green-100 p-8 rounded-2xl shadow-lg flex flex-col items-center text-center hover:scale-105 transition">
             <h3 className="text-2xl font-bold text-green-800 mb-3">Innovation</h3>

@@ -102,7 +102,7 @@ export default function AddProductPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-lg bg-white shadow-md rounded-lg p-6 md:p-8 flex flex-col gap-4"
       >
-        <h2 className="text-2xl font-bold text-black mb-4 text-center">Add New Product</h2>
+        <h2 className="text-3xl md:text-5xl font-bold text-black mb-4 text-center">Add New Product</h2>
 
         {inputFields.map((field) => (
           <input

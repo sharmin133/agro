@@ -18,3 +18,6 @@ export const POST = async (req: Request) => {
 
   return new Response(JSON.stringify({ message: "OTP verified" }), { status: 200 });
 };
+
+
+
