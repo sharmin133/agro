@@ -69,7 +69,7 @@ export default function ShopPage() {
     <section className="w-full min-h-screen bg-gray-50 py-12">
       <div className="mx-6 md:mx-24 px-6">
         <h1 className="text-3xl md:text-5xl font-bold text-green-700 mb-8 text-center">
-          Our Products
+          Fresh from Us
         </h1>
 
         {/* Search + Sort */}
