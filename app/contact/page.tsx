@@ -25,7 +25,10 @@ const ContactPage = () => {
   };
 
   return (
-    <section className="w-full min-h-screen bg-gray-50">
+  <section className="flex justify-center bg-gray-50 ">
+
+
+      <section className="w-full max-w-[1920px] min-h-screen bg-gray-50">
       {/* Banner */}
       <div className="relative w-full h-80 md:h-[500px]">
         <Image
@@ -122,6 +125,7 @@ const ContactPage = () => {
         </div>
       </div>
     </section>
+  </section>
   );
 };
 

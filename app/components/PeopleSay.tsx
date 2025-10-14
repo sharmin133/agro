@@ -40,7 +40,9 @@ const PeopleSay = () => {
   };
 
   return (
-    <section className="w-full py-16 sm:py-20">
+  <section className="flex justify-center bg-green-50">
+
+    <div className="w-full py-16 sm:py-20 max-w-[1920px]">
       <div className="mx-4 md:mx-24 px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center gap-10 lg:gap-12">
         {/* Left Text */}
         <div className="lg:w-1/3 w-full mb-8 lg:mb-0 text-center lg:text-left">
@@ -77,7 +79,8 @@ const PeopleSay = () => {
           </Slider>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
   );
 };
 

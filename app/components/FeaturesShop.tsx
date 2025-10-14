@@ -20,7 +20,9 @@ const FeaturesShop = () => {
   };
 
   return (
-    <section className="w-full py-24">
+  <section className="flex justify-center bg-green-50">
+
+      <div className="w-full py-24 max-w-[1920px]">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -115,7 +117,8 @@ const FeaturesShop = () => {
           </div>
         </motion.div>
       </motion.div>
-    </section>
+    </div>
+  </section>
   );
 };
 

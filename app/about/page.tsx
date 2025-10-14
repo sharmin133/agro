@@ -4,7 +4,9 @@ import Image from "next/image";
 
 const AboutUs = () => {
   return (
-    <section className="w-full bg-gradient-to-b from-white via-green-50 to-green-100 ">
+  <section className="flex justify-center bg-gradient-to-b from-white via-green-50 to-green-100">
+
+      <div className="w-full max-w-[1920px] bg-gradient-to-b from-white via-green-50 to-green-100 ">
       {/* Hero Section */}
       <div className=" md:mx-24 px-6 py-20 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2 relative w-full h-96 md:h-[500px] rounded-xl overflow-hidden shadow-lg">
@@ -90,7 +92,8 @@ const AboutUs = () => {
   </button>
 </div>
 
-    </section>
+    </div>
+  </section>
   );
 };
 

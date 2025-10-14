@@ -79,8 +79,9 @@ export default function ShopPage() {
   };
 
   return (
-    <section className="w-full min-h-screen bg-gray-50 py-12">
-      <div className="mx-6 md:mx-24 px-6">
+   <section className="flex justify-center bg-green-50">
+     <div className="w-full max-w-[1920px]  min-h-screen bg-gray-50 py-12">
+      <div className="mx-6  md:mx-24 px-6">
         <h1 className="text-3xl md:text-5xl font-bold text-green-700 mb-8 text-center">
           Fresh From Us
         </h1>
@@ -232,6 +233,7 @@ export default function ShopPage() {
           </div>
         )}
       </div>
-    </section>
+    </div>
+   </section>
   );
 }

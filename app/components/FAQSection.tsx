@@ -50,7 +50,8 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="w-full bg-green-50 py-16 px-4 ">
+      <section className="flex justify-center bg-green-50">
+    <div className="w-full  py-16 px-4 max-w-[1920px] ">
       <h2 className="text-3xl md:text-5xl font-extrabold text-green-800 mb-12 text-center">
         Frequently Asked Questions
       </h2>
@@ -87,6 +88,7 @@ const FAQSection = () => {
           </div>
         ))}
       </div>
+    </div>
     </section>
   );
 };

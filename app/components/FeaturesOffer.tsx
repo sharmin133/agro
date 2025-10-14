@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { Section, Star } from "lucide-react";
 import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
@@ -66,8 +66,10 @@ const FeaturesOffer = () => {
   if (!hotDeals.length) return null;
 
   return (
-    <section className="w-full py-16 bg-gradient-to-r from-green-200 via-green-50 to-green-200">
-      <div className="md:mx-24 px-6">
+   <section className="flex justify-center ">
+
+     <div className="w-full max-w-[1920px] py-16 bg-gradient-to-r from-green-200 via-green-50 to-green-200 ">
+      <div className="md:mx-24 px-6  ">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-green-800 mb-12 text-center">
           Special Offer - Today’s Hot Deals
         </h2>
@@ -140,7 +142,8 @@ const FeaturesOffer = () => {
           }
         `}</style>
       </div>
-    </section>
+    </div>
+   </section>
   );
 };
 

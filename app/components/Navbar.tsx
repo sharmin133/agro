@@ -74,8 +74,8 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="bg-gradient-to-r max-w-[1920px] from-green-500 via-green-600 to-green-700 shadow-lg relative">
-      <div className="md:mx-24 px-4 md:px-6 lg:px-8">
+    <nav className="flex justify-center bg-gradient-to-r  from-green-500 via-green-600 to-green-700 shadow-lg relative">
+      <div className="px-4 md:px-6 lg:px-8 max-w-[1920px] mx-24 w-full">
         <div className="flex items-center justify-between">
           {/* Desktop */}
           <div className="hidden md:flex w-full items-center justify-between">

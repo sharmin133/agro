@@ -114,7 +114,9 @@ const ProductDetailPage = () => {
     );
 
   return (
-    <section className="w-full min-h-screen py-8 px-4 md:px-12 lg:px-24">
+   <section className="flex justify-center ">
+
+     <div className="w-full max-w-[1920px] min-h-screen py-8 px-4 md:px-12 lg:px-24">
       <div className="bg-white rounded-xl shadow-lg p-6 md:p-10 flex flex-col md:flex-row gap-6">
         <div className="relative w-full md:w-1/2 h-64 sm:h-80 md:h-[400px] lg:h-[500px] rounded-lg overflow-hidden">
           <Image src={product.image} alt={product.name} fill className="object-cover" />
@@ -160,7 +162,8 @@ const ProductDetailPage = () => {
           </button>
         </div>
       </div>
-    </section>
+    </div>
+   </section>
   );
 };
 

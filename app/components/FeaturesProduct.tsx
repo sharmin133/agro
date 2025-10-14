@@ -51,8 +51,9 @@ const FeaturedProduct = () => {
   if (!featuredProducts.length) return null;
 
   return (
-    <section className="w-full bg-green-50 py-12">
-      <div className="mx-6 md:mx-24 px-6">
+   <section className="flex justify-center bg-green-50">
+     <div className="w-full  max-w-[1920px]  py-12">
+      <div className=" md:mx-24 px-6 ">
         <h2 className="text-3xl md:text-5xl font-bold text-green-700 mb-12 text-center">
           Spotlight Products
         </h2>
@@ -109,7 +110,8 @@ const FeaturedProduct = () => {
           </Link>
         </div>
       </div>
-    </section>
+    </div>
+   </section>
   );
 };
 

@@ -56,8 +56,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-green-200 text-black">
-      <div className="md:mx-24 px-6 py-16">
+    <footer className="bg-green-200 lg:flex lg:justify-center text-black">
+      <div className="md:mx-24 lg:mx-auto max-w-[1920px]   px-6 py-16">
         {/* Top section */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-black/10 pb-12">
           {/* Column 1: About / Logo (centered on mobile) */}
@@ -117,15 +117,24 @@ const Footer = () => {
                 </p>
               </div>
 
-            <form className="hidden md:flex md:w-80">
-               <input type="email" placeholder="Your Email" className="py-2 md:py-3 px-2 
+              <form className="hidden md:flex md:w-80">
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  className="py-2 md:py-3 px-2 
                md:px-4 rounded-l-md text-black border-dashed border-gray-400 border-b-1
-                bg-white focus:outline-none text-sm md:text-base" />
+                bg-white focus:outline-none text-sm md:text-base"
+                />
 
-                <button type="submit" className="bg-green-700 text-black py-2 md:py-3 px-2
-                md:px-4 rounded-r-md hover:bg-green-900 hover:text-black transition text-sm md:text-base border-dashed border-gray-400 border-b-1" > Subscribe </button> 
-                
-                </form>
+                <button
+                  type="submit"
+                  className="bg-green-700 text-black py-2 md:py-3 px-2
+                md:px-4 rounded-r-md hover:bg-green-900 hover:text-black transition text-sm md:text-base border-dashed border-gray-400 border-b-1"
+                >
+                  {" "}
+                  Subscribe{" "}
+                </button>
+              </form>
             </div>
 
             {/* Explore */}
@@ -171,19 +180,17 @@ const Footer = () => {
         </div>
 
         {/* Footer Bottom Section */}
-       <div className="flex justify-center items-center mt-12 text-sm text-center md:text-left">
- 
-    &copy; {new Date().getFullYear()}{' '}
-    <Link
-      href="https://www.zettabyteincorp.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-green-800 hover:text-green-900 font-semibold"
-    >
-      ZettaByte Technology Incorporation
-    </Link>
-  
-</div>
+        <div className="flex justify-center items-center mt-12 text-sm text-center md:text-left">
+          &copy; {new Date().getFullYear()}{" "}
+          <Link
+            href="https://www.zettabyteincorp.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-green-800 hover:text-green-900 font-semibold"
+          >
+            ZettaByte Technology Incorporation
+          </Link>
+        </div>
       </div>
     </footer>
   );

@@ -6,7 +6,10 @@ import { motion } from "framer-motion";
 
 const Banner = () => {
   return (
-    <section className="relative w-full h-[500px] md:h-[600px] lg:h-[700px]">
+    <section className="flex justify-center">
+
+
+      <div className="relative max-w-[1920px] w-full h-[500px] md:h-[600px] lg:h-[700px]">
       {/* Background Image */}
       <Image
         src="/image/banner.jpg"
@@ -52,7 +55,9 @@ const Banner = () => {
           </Link>
         </motion.div>
       </div>
+      </div>
     </section>
+    
   );
 };
 
