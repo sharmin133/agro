@@ -10,7 +10,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <div className="flex flex-col md:flex-row ">
+   <div className="flex justify-center">
+     <div className="w-full max-w-[1920px] ">
+      
+      <div className="flex flex-col md:flex-row   ">
     <SessionProvider>
         <Sidebar
         isOpen={isOpen}
@@ -27,5 +30,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 </main>
     </SessionProvider>
     </div>
+    </div>
+   </div>
+   
   );
 }

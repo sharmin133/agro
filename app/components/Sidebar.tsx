@@ -27,12 +27,13 @@ export default function Sidebar({
 
   return (
     <>
+    
       {/* desktop sidebar */}
       <motion.aside
         initial={{ width: 60 }}
         animate={{ width: isOpen ? 220 : 60 }}
         transition={{ duration: 0.3 }}
-        className="hidden md:flex bg-green-200 text-black font-bold shadow-lg h-screen p-4 flex-col fixed top-0 left-0 z-50 "
+        className="hidden md:flex bg-green-200  text-black font-bold shadow-lg h-screen p-4 flex-col fixed top-0 left-0 z-50 "
       >
         {/* toggle button */}
         <button
@@ -105,6 +106,7 @@ export default function Sidebar({
           </motion.aside>
         )}
       </AnimatePresence>
+    
     </>
   );
 }

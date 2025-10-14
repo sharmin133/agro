@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useCart } from "../context/CartContext";
-
+         import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu as LucideMenu,
   X as LucideX,
@@ -107,14 +107,7 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {/* {mounted && session && session.user.role === "vendor" && (
-                <Link
-                  href="/products/addProduct"
-                  className="flex items-center gap-1 text-white hover:text-black transition"
-                >
-                  <PlusCircle size={18} /> Add Product
-                </Link>
-              )} */}
+          
 
                 {mounted && session && session.user.role === "vendor" && (
                 <Link
@@ -139,29 +132,39 @@ const Navbar = () => {
               )}
 
               {/* Desktop Currency */}
-              <div className="relative" ref={desktopCurrencyRef}>
-                <button
-                  className="flex items-center gap-1 text-white px-3 py-2 border border-white rounded hover:bg-white hover:text-black transition"
-                  onClick={() => setShowDesktopCurrency(!showDesktopCurrency)}
-                >
-                  <Settings size={18} /> {currency}
-                </button>
-                {showDesktopCurrency && (
-                  <div className="absolute right-0 mt-2 w-32 bg-white rounded shadow-lg text-black z-50">
-                    {["BDT", "USD"].map((cur) => (
-                      <button
-                        key={cur}
-                        className={`block w-full text-left px-4 py-2 hover:bg-green-100 ${
-                          cur === currency ? "font-bold" : ""
-                        }`}
-                        onClick={() => handleCurrencyChange(cur)}
-                      >
-                        {cur}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+
+
+{/* Desktop Currency */}
+{/* Desktop Currency */}
+<div className="relative" ref={desktopCurrencyRef}>
+  <button
+    className="flex items-center gap-1 text-white px-3 py-2 border border-white rounded hover:bg-white hover:text-black transition"
+    onClick={() => setShowDesktopCurrency(!showDesktopCurrency)}
+  >
+    <Settings size={18} /> {currency}
+  </button>
+
+  <div
+    className={`absolute right-0 mt-2 w-32 bg-white rounded shadow-lg text-black z-50 origin-top transition-all duration-300 transform ${
+      showDesktopCurrency
+        ? "opacity-100 translate-y-0"
+        : "opacity-0 -translate-y-24 pointer-events-none"
+    }`}
+  >
+    {["BDT", "USD"].map((cur) => (
+      <button
+        key={cur}
+        className={`block w-full text-left px-4 py-2 hover:bg-green-100 ${
+          cur === currency ? "font-bold" : ""
+        }`}
+        onClick={() => handleCurrencyChange(cur)}
+      >
+        {cur}
+      </button>
+    ))}
+  </div>
+</div>
+
 
               {!session ? (
                 <Link
@@ -221,15 +224,7 @@ const Navbar = () => {
           </Link>
         ))}
 
-        {mounted && session && session.user.role === "vendor" && (
-          <Link
-            href="/products/addProduct"
-            className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            <PlusCircle size={18} /> Add Product
-          </Link>
-        )}
+  
 
         {mounted && (
           <Link
