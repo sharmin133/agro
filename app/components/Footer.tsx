@@ -121,15 +121,15 @@ const Footer = () => {
                 <input
                   type="email"
                   placeholder="Your Email"
-                  className="py-2 md:py-3 px-2 
-               md:px-4 rounded-l-md text-black border-dashed border-gray-400 border-b-1
-                bg-white focus:outline-none text-sm md:text-base"
+                  className="py-2 px-2 
+               md:px-4  text-black border-dashed border-gray-400 border-b-1
+                focus:outline-none text-sm md:text-base"
                 />
 
                 <button
                   type="submit"
-                  className="bg-green-700 text-black py-2 md:py-3 px-2
-                md:px-4 rounded-r-md hover:bg-green-900 hover:text-black transition text-sm md:text-base border-dashed border-gray-400 border-b-1"
+                  className="bg-green-500 text-black  px-2
+                md:px-4 rounded-md hover:bg-green-700 hover:text-white transition text-sm md:text-base  ml-2 font-semibold uppercase"
                 >
                   {" "}
                   Subscribe{" "}

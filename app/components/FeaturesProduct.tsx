@@ -104,7 +104,7 @@ const FeaturedProduct = () => {
         <div className="mt-12 text-center">
           <Link
             href="/shop"
-            className="inline-block bg-green-700 text-black py-3 px-6 rounded-xl shadow-lg hover:bg-green-800 transition font-semibold"
+            className="inline-block bg-green-700 text-white py-3 px-6 rounded-xl shadow-lg hover:bg-green-800 transition font-semibold"
           >
             See All Products
           </Link>
