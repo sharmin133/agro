@@ -1,15 +1,9 @@
 "use client";
 
 import { SessionProvider } from "next-auth/react";
-import { ReactNode } from "react";
 import Navbar from "./Navbar";
 
-
-interface NavbarWrapperProps {
-  children: ReactNode;
-}
-
-export default function NavbarWrapper({ children }: NavbarWrapperProps) {
+export default function NavbarWrapper({ children }: { children?: React.ReactNode }) {
   return (
     <SessionProvider>
       <Navbar />

@@ -1,8 +1,8 @@
 import { lazy } from 'react';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-const Footer = lazy(() => import("./components/Footer"));
-const NavbarWrapper = lazy(() => import("./components/NavbarWrapper"));
+// const Footer = lazy(() => import("./components/Footer"));
+
 import { CartProvider } from "./context/CartContext";
 import { CurrencyProvider } from "./context/CurrencyContext";
 
@@ -15,10 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
          <CurrencyProvider>
         <CartProvider>
-          <NavbarWrapper>
+          
             <main className="min-h-screen">{children}</main>
-            <Footer />
-          </NavbarWrapper>
+            
         </CartProvider>
         </CurrencyProvider>
       </body>

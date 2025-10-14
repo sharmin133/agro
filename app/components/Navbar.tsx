@@ -107,14 +107,24 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {mounted && session && session.user.role === "vendor" && (
+              {/* {mounted && session && session.user.role === "vendor" && (
                 <Link
                   href="/products/addProduct"
                   className="flex items-center gap-1 text-white hover:text-black transition"
                 >
                   <PlusCircle size={18} /> Add Product
                 </Link>
+              )} */}
+
+                {mounted && session && session.user.role === "vendor" && (
+                <Link
+                  href="dashboard"
+                  className="flex items-center gap-1 text-white hover:text-black transition"
+                >
+                  <PlusCircle size={18} />Dashboard
+                </Link>
               )}
+              
             </div>
 
             {/* Right Side */}
