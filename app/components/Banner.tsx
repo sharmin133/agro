@@ -46,7 +46,7 @@ const Banner = () => {
         >
           <Link
             href="/shop"
-            className="bg-green-600 text-white py-3 px-6 rounded-md font-semibold hover:bg-green-800 hover:text-black transition duration-200"
+            className="bg-green-600 text-white py-3 px-6 rounded-md font-semibold hover:bg-green-800  transition duration-200"
           >
             Shop Now
           </Link>

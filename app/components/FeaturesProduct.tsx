@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react"; 
 import { TbCoinTaka } from "react-icons/tb";
-import { PiCurrencyInrDuotone } from "react-icons/pi";
+
 import { FaDollarSign } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
@@ -30,13 +30,13 @@ const FeaturedProduct = () => {
   const conversionRates: Record<string, number> = {
     BDT: 1,
     USD: 0.0082,
-    INR: 0.73,
+    
   };
 
   const getCurrencySymbol = () => {
     if (currency === "BDT") return <TbCoinTaka />;
     if (currency === "USD") return <FaDollarSign />;
-    if (currency === "INR") return <PiCurrencyInrDuotone />;
+  
     return "";
   };
 
@@ -91,7 +91,7 @@ const FeaturedProduct = () => {
 
                 <Link
                   href={`/shop/${product.id}`}
-                  className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700 hover:text-black transition text-center font-semibold"
+                  className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700  transition text-center font-semibold"
                 >
                   More Details
                 </Link>

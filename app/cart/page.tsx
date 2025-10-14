@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { useCurrency } from "@/app/context/CurrencyContext";
 import { TbCoinTaka } from "react-icons/tb";
 import { FaDollarSign } from "react-icons/fa";
-import { PiCurrencyInrDuotone } from "react-icons/pi";
+
 
 const CartPage = () => {
   const { cartItems, fetchCart } = useCart();
@@ -18,7 +18,7 @@ const CartPage = () => {
   const conversionRates: Record<string, number> = {
     BDT: 1,
     USD: 0.0082,
-    INR: 0.73,
+  
   };
 
   const getCurrencySymbol = () => {

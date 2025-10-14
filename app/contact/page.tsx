@@ -2,6 +2,7 @@
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import Image from "next/image";
+import { Phone } from "lucide-react";
 
 interface ContactFormInputs {
   name: string;
@@ -51,12 +52,12 @@ const ContactPage = () => {
           <h2 className="text-2xl font-semibold text-green-800 mb-2">Contact Info</h2>
           <p className="text-green-900 font-medium text-lg">Dhaka, Bangladesh Office</p>
           <p>Road #19, House #268, Mohakhali DOHS, Dhaka - 1212</p>
-          <p>📞 +8801711530552</p>
+          <p className="flex items-center"><Phone fill="pink"  size={16} /> +8801711530552</p>
           <p>✉️ info@zettabyte.com</p>
         </div>
 
         {/* Contact Form */}
-        <div className="bg-white p-6 rounded-xl shadow-lg border border-green-200">
+        <div className="bg-white p-6 rounded-xl shadow-lg  border-dashed border-green-200">
           {isSubmitSuccessful && (
             <p className="text-center text-green-700 font-semibold mb-6">
               ✅ Your message has been sent successfully!
@@ -67,7 +68,7 @@ const ContactPage = () => {
               type="text"
               placeholder="Your Name"
               {...register("name", { required: "Name is required" })}
-              className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
+              className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2  border-dashed  border-b-1 focus:ring-green-400 ${
                 errors.name ? "border-red-500" : "border-green-300"
               }`}
             />
@@ -78,7 +79,7 @@ const ContactPage = () => {
                 required: "Email is required",
                 pattern: { value: /^\S+@\S+$/i, message: "Invalid email" },
               })}
-              className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
+              className={`px-4 py-3 rounded-lg border focus:outline-none  border-dashed  border-b-1  focus:ring-2 focus:ring-green-400 ${
                 errors.email ? "border-red-500" : "border-green-300"
               }`}
             />
@@ -86,7 +87,7 @@ const ContactPage = () => {
               type="text"
               placeholder="Subject"
               {...register("subject", { required: "Subject is required" })}
-              className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
+              className={`px-4 py-3 rounded-lg   border-dashed   focus:outline-none focus:ring-2 focus:ring-green-400 ${
                 errors.subject ? "border-red-500" : "border-green-300"
               }`}
             />
@@ -94,7 +95,7 @@ const ContactPage = () => {
               placeholder="Your Message"
               rows={6}
               {...register("message", { required: "Message is required" })}
-              className={`px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-400 ${
+              className={`px-4 py-3 rounded-lg border border-dashed  focus:outline-none focus:ring-2 focus:ring-green-400 ${
                 errors.message ? "border-red-500" : "border-green-300"
               }`}
             />

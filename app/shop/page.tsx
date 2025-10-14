@@ -3,12 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react"; 
+import { Star } from "lucide-react";
 import { getProducts } from "@/app/actions/getProductActions";
 import { TbCoinTaka } from "react-icons/tb";
-import { PiCurrencyInrDuotone } from "react-icons/pi";
-import { useCurrency } from "@/app/context/CurrencyContext"; // Use context
 import { FaDollarSign } from "react-icons/fa";
+import { useCurrency } from "@/app/context/CurrencyContext";
 
 interface Product {
   id: number;
@@ -33,16 +32,13 @@ export default function ShopPage() {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const { currency } = useCurrency(); // <-- Use currency context
+  const { currency } = useCurrency();
 
-  // Conversion rates
   const conversionRates: Record<string, number> = {
     BDT: 1,
-    USD: 0.0082, 
-    INR: 0.73,   
+    USD: 0.0082,
   };
 
-  // Fetch products
   useEffect(() => {
     const fetchProducts = async () => {
       const data = await getProducts();
@@ -54,7 +50,6 @@ export default function ShopPage() {
 
   const categories = [...new Set(products.map((p) => p.category.name))];
 
-  // Filter & sort products
   useEffect(() => {
     const filtered = products.filter(
       (p) =>
@@ -77,11 +72,9 @@ export default function ShopPage() {
     currentPage * PRODUCTS_PER_PAGE
   );
 
-  // Currency symbol
   const getCurrencySymbol = () => {
     if (currency === "BDT") return <TbCoinTaka />;
-    if (currency === "USD") return <FaDollarSign/>;
-    if (currency === "INR") return <PiCurrencyInrDuotone />;
+    if (currency === "USD") return <FaDollarSign />;
     return "";
   };
 
@@ -92,34 +85,45 @@ export default function ShopPage() {
           Fresh From Us
         </h1>
 
-        {/* Top Filter Row */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        {/* === FILTER BAR (4 items in one line) === */}
+        <div className="flex flex-wrap md:flex-nowrap gap-4 mb-8 justify-between items-center">
           {/* Search */}
           <input
             type="text"
             placeholder="Search products..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/3 focus:outline-none focus:ring-2 focus:ring-green-600"
+            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
           />
 
           {/* Sort */}
           <select
             value={sortOption}
             onChange={(e) => setSortOption(e.target.value)}
-            className="px-4 py-2 rounded-md border border-green-500 bg-white text-black w-full md:w-1/3 focus:outline-none focus:ring-2 focus:ring-green-600"
+            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
           >
             <option value="">Sort By</option>
             <option value="lowToHigh">Price: Low to High</option>
             <option value="highToLow">Price: High to Low</option>
           </select>
 
+          {/* Category Dropdown */}
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
+          >
+            <option value="">All Categories</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+
           {/* Price Range */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-md w-full border border-green-500 md:w-1/3">
-            <p>Price</p>
-            <span className="text-green-700 font-medium flex items-center gap-1">
-              {getCurrencySymbol()} 0
-            </span>
+          <div className="flex items-center gap-2 px-3 py-2 rounded-md border border-green-500 bg-white flex-1 min-w-[180px]">
+            <p className="text-sm text-gray-700">Price:</p>
             <input
               type="range"
               min={0}
@@ -128,46 +132,25 @@ export default function ShopPage() {
               onChange={(e) => setPriceRange([0, Number(e.target.value)])}
               className="w-full accent-green-600"
             />
-            <span className="text-green-700 font-medium flex items-center gap-1">
-              {getCurrencySymbol()} {(priceRange[1] * conversionRates[currency]).toFixed(2)}
+            <span className="text-green-700 font-medium flex items-center gap-1 text-sm">
+              {getCurrencySymbol()}{" "}
+              {(priceRange[1] * conversionRates[currency]).toFixed(2)}
             </span>
           </div>
         </div>
 
-        {/* Category Buttons */}
-        <div className="flex flex-wrap gap-2 mb-8 justify-center">
-          <button
-            onClick={() => setCategoryFilter("")}
-            className={`px-3 py-1 rounded-md border text-sm transition ${
-              categoryFilter === "" ? "bg-green-700 text-white" : "bg-white text-green-700 hover:bg-green-100"
-            }`}
-          >
-            All
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1 rounded-md border text-sm transition ${
-                categoryFilter === cat ? "bg-green-700 text-white" : "bg-white text-green-700 hover:bg-green-100"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Product Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {/* === PRODUCT GRID (4 per row) === */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {displayedProducts.length === 0 && (
             <p className="text-center col-span-full text-green-700 font-semibold">
               No products found.
             </p>
           )}
+
           {displayedProducts.map((product) => (
             <div
               key={product.id}
-              className="bg-white shadow-lg rounded-xl overflow-hidden flex flex-col border border-gray-200 hover:shadow-xl transition"
+              className="bg-white shadow-md rounded-xl overflow-hidden flex flex-col border border-gray-200 hover:shadow-lg transition"
             >
               <div className="relative w-full h-64">
                 <Image
@@ -180,23 +163,32 @@ export default function ShopPage() {
               </div>
 
               <div className="p-4 flex flex-col gap-2">
-                <h2 className="text-lg font-semibold text-green-800">{product.name}</h2>
+                <h2 className="text-lg font-semibold text-green-800">
+                  {product.name}
+                </h2>
                 <p className="text-green-700 font-bold text-lg items-center gap-2 flex">
-                  {getCurrencySymbol()} {(product.price * conversionRates[currency]).toFixed(2)}
+                  {getCurrencySymbol()}{" "}
+                  {(product.price * conversionRates[currency]).toFixed(2)}
                 </p>
 
+                {/* Rating */}
                 <div className="flex items-center gap-1">
                   {Array.from({ length: product.rating }).map((_, i) => (
-                    <Star key={i} className="text-yellow-400" fill="currentColor" />
+                    <Star
+                      key={i}
+                      className="text-yellow-400"
+                      fill="currentColor"
+                    />
                   ))}
                   {Array.from({ length: 5 - product.rating }).map((_, i) => (
                     <Star key={i + product.rating} className="text-gray-300" />
                   ))}
                 </div>
 
+                {/* Details Button */}
                 <Link
                   href={`/shop/${product.id}`}
-                  className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700 hover:text-black transition text-center font-semibold"
+                  className="mt-3 inline-block bg-green-600 text-white py-2 px-4 rounded-md shadow-md hover:bg-green-700   transition text-center font-semibold"
                 >
                   More Details
                 </Link>
@@ -205,11 +197,11 @@ export default function ShopPage() {
           ))}
         </div>
 
-        {/* Pagination */}
+        {/* === PAGINATION === */}
         {displayedProducts.length > 0 && (
-          <div className="flex justify-center mt-10 gap-2">
+          <div className="flex justify-center mt-10 gap-2 flex-wrap">
             <button
-              className="px-3 py-1 bg-green-700 text-white rounded-md disabled:bg-gray-400 hover:bg-black transition"
+              className="px-3 py-1 bg-green-700 text-white rounded-md disabled:bg-gray-400 hover:bg-amber-500 transition"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => prev - 1)}
             >
@@ -220,7 +212,9 @@ export default function ShopPage() {
               <button
                 key={i}
                 className={`px-3 py-1 rounded-md transition ${
-                  currentPage === i + 1 ? "bg-black text-white" : "bg-green-700 text-white hover:bg-black"
+                  currentPage === i + 1
+                    ? "bg-amber-500 text-black"
+                    : "bg-green-700 text-white hover:bg-emerald-600"
                 }`}
                 onClick={() => setCurrentPage(i + 1)}
               >
@@ -229,7 +223,7 @@ export default function ShopPage() {
             ))}
 
             <button
-              className="px-3 py-1 bg-green-700 text-white rounded-md disabled:bg-gray-400 hover:bg-black transition"
+              className="px-3 py-1 bg-green-700 text-white rounded-md disabled:bg-gray-400 hover:bg-amber-500 transition"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage((prev) => prev + 1)}
             >

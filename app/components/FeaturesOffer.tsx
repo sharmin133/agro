@@ -9,7 +9,7 @@ import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { getProducts } from "@/app/actions/getProductActions";
 import { TbCoinTaka } from "react-icons/tb";
-import { PiCurrencyInrDuotone } from "react-icons/pi";
+
 import { FaDollarSign } from "react-icons/fa";
 import { useCurrency } from "@/app/context/CurrencyContext";
 
@@ -30,7 +30,7 @@ const FeaturesOffer = () => {
   const conversionRates: Record<string, number> = {
     BDT: 1,
     USD: 0.0082,
-    INR: 0.73,
+   
   };
 
   useEffect(() => {
@@ -44,7 +44,7 @@ const FeaturesOffer = () => {
   const getCurrencySymbol = () => {
     if (currency === "BDT") return <TbCoinTaka />;
     if (currency === "USD") return <FaDollarSign />;
-    if (currency === "INR") return <PiCurrencyInrDuotone />;
+ 
     return "";
   };
 

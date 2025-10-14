@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,10 +13,10 @@ import {
   Home,
   ShoppingBag,
   Info,
-  Phone,
   PlusCircle,
   ShoppingCart,
   Settings,
+  Mail,
 } from "lucide-react";
 import { useCurrency } from "../context/CurrencyContext";
 
@@ -25,10 +26,14 @@ const Navbar = () => {
   const pathname = usePathname();
   const { cartItems } = useCart();
   const [mounted, setMounted] = useState(false);
-  const [showCurrencyDropdown, setShowCurrencyDropdown] = useState(false);
 
-  const { currency, setCurrency } = useCurrency(); // <- use context
-  const currencyRef = useRef<HTMLDivElement>(null);
+  // Separate states for desktop and mobile currency dropdowns
+  const [showDesktopCurrency, setShowDesktopCurrency] = useState(false);
+  const [showMobileCurrency, setShowMobileCurrency] = useState(false);
+
+  const { currency, setCurrency } = useCurrency();
+  const desktopCurrencyRef = useRef<HTMLDivElement>(null);
+  const mobileCurrencyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -36,10 +41,20 @@ const Navbar = () => {
     if (savedCurrency) setCurrency(savedCurrency);
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (currencyRef.current && !currencyRef.current.contains(event.target as Node)) {
-        setShowCurrencyDropdown(false);
+      if (
+        desktopCurrencyRef.current &&
+        !desktopCurrencyRef.current.contains(event.target as Node)
+      ) {
+        setShowDesktopCurrency(false);
+      }
+      if (
+        mobileCurrencyRef.current &&
+        !mobileCurrencyRef.current.contains(event.target as Node)
+      ) {
+        setShowMobileCurrency(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [setCurrency]);
@@ -47,22 +62,24 @@ const Navbar = () => {
   const handleCurrencyChange = (newCurrency: string) => {
     setCurrency(newCurrency);
     localStorage.setItem("currency", newCurrency);
-    setShowCurrencyDropdown(false);
+    setShowDesktopCurrency(false);
+    setShowMobileCurrency(false);
   };
 
   const menuItems = [
     { name: "Home", href: "/", icon: <Home size={18} /> },
     { name: "Shop", href: "/shop", icon: <ShoppingBag size={18} /> },
     { name: "About Us", href: "/about", icon: <Info size={18} /> },
-    { name: "Contact", href: "/contact", icon: <Phone size={18} /> },
+    { name: "Contact", href: "/contact", icon: <Mail size={18} /> },
   ];
 
   return (
-    <nav className="bg-gradient-to-r from-green-500 via-green-600 to-green-700 shadow-lg relative">
+    <nav className="bg-gradient-to-r max-w-[1920px] from-green-500 via-green-600 to-green-700 shadow-lg relative">
       <div className="md:mx-24 px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Desktop */}
           <div className="hidden md:flex w-full items-center justify-between">
+            {/* Logo */}
             <div className="w-[250px] flex justify-start">
               <Link href="/">
                 <Image
@@ -76,6 +93,7 @@ const Navbar = () => {
               </Link>
             </div>
 
+            {/* Menu Items */}
             <div className="flex justify-center space-x-10 text-white font-medium">
               {menuItems.map((item) => (
                 <Link
@@ -99,6 +117,7 @@ const Navbar = () => {
               )}
             </div>
 
+            {/* Right Side */}
             <div className="w-[250px] flex items-center justify-end space-x-4 relative">
               {mounted && (
                 <Link
@@ -109,17 +128,17 @@ const Navbar = () => {
                 </Link>
               )}
 
-              {/* Currency */}
-              <div className="relative" ref={currencyRef}>
+              {/* Desktop Currency */}
+              <div className="relative" ref={desktopCurrencyRef}>
                 <button
                   className="flex items-center gap-1 text-white px-3 py-2 border border-white rounded hover:bg-white hover:text-black transition"
-                  onClick={() => setShowCurrencyDropdown(!showCurrencyDropdown)}
+                  onClick={() => setShowDesktopCurrency(!showDesktopCurrency)}
                 >
                   <Settings size={18} /> {currency}
                 </button>
-                {showCurrencyDropdown && (
+                {showDesktopCurrency && (
                   <div className="absolute right-0 mt-2 w-32 bg-white rounded shadow-lg text-black z-50">
-                    {["BDT", "USD", "INR"].map((cur) => (
+                    {["BDT", "USD"].map((cur) => (
                       <button
                         key={cur}
                         className={`block w-full text-left px-4 py-2 hover:bg-green-100 ${
@@ -171,86 +190,93 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-gradient-to-r from-green-500 via-green-600 to-green-700 px-4 pt-4 pb-6 space-y-3 text-white relative">
-          {menuItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-2 px-3 py-2 rounded transition ${
-                pathname === item.href ? "text-black" : "hover:text-black hover:bg-green-400"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              {item.icon} {item.name}
-            </Link>
-          ))}
+      {/* Mobile Menu Slide-in from Left */}
+      <div
+        className={`fixed top-[80px] left-0 w-full md:hidden bg-gradient-to-r from-green-500 via-green-600 to-green-700 text-white shadow-lg transform transition-transform duration-300 ease-in-out px-4 py-6 space-y-4 rounded-r-2xl z-50 ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {menuItems.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`flex items-center gap-2 px-3 py-2 rounded transition ${
+              pathname === item.href
+                ? "text-black"
+                : "hover:text-black hover:bg-green-400"
+            }`}
+            onClick={() => setIsOpen(false)}
+          >
+            {item.icon} {item.name}
+          </Link>
+        ))}
 
-          {mounted && session && session.user.role === "vendor" && (
-            <Link
-              href="/products/addProduct"
-              className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition"
-              onClick={() => setIsOpen(false)}
-            >
-              <PlusCircle size={18} /> Add Product
-            </Link>
+        {mounted && session && session.user.role === "vendor" && (
+          <Link
+            href="/products/addProduct"
+            className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition"
+            onClick={() => setIsOpen(false)}
+          >
+            <PlusCircle size={18} /> Add Product
+          </Link>
+        )}
+
+        {mounted && (
+          <Link
+            href="/cart"
+            className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition"
+          >
+            <ShoppingCart size={24} /> Cart({cartItems.length})
+          </Link>
+        )}
+
+        {/* Mobile Currency */}
+        <div className="relative px-4" ref={mobileCurrencyRef}>
+          <button
+            className="flex items-center gap-1 px-4 py-2 border border-white rounded hover:bg-white hover:text-black transition"
+            onClick={() => setShowMobileCurrency(!showMobileCurrency)}
+          >
+            <Settings size={18} /> {currency}
+          </button>
+          {showMobileCurrency && (
+            <div className="absolute left-0 mt-2 w-32 bg-white rounded shadow-lg text-black z-50">
+              {["BDT", "USD"].map((cur) => (
+                <button
+                  key={cur}
+                  className={`block w-full text-left px-4 py-2 hover:bg-green-100 ${
+                    cur === currency ? "font-bold" : ""
+                  }`}
+                  onClick={() => handleCurrencyChange(cur)}
+                >
+                  {cur}
+                </button>
+              ))}
+            </div>
           )}
-
-          {mounted && (
-            <Link
-              href="/cart"
-              className="flex items-center gap-2 px-3 py-2 rounded hover:text-black hover:bg-green-400 transition"
-            >
-              <ShoppingCart size={24} /> Cart({cartItems.length})
-            </Link>
-          )}
-
-          {/* Mobile Currency */}
-          <div className="relative px-4" ref={currencyRef}>
-            <button
-              className="flex items-center gap-1 px-4 py-2 border border-white rounded hover:bg-white hover:text-black transition"
-              onClick={() => setShowCurrencyDropdown(!showCurrencyDropdown)}
-            >
-              <Settings size={18} /> {currency}
-            </button>
-            {showCurrencyDropdown && (
-              <div className="absolute left-0 mt-2 w-32 bg-white rounded shadow-lg text-black z-50">
-                {["BDT", "USD", "INR"].map((cur) => (
-                  <button
-                    key={cur}
-                    className={`block w-full text-left px-4 py-2 hover:bg-green-100 ${
-                      cur === currency ? "font-bold" : ""
-                    }`}
-                    onClick={() => handleCurrencyChange(cur)}
-                  >
-                    {cur}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Small Login/Logout buttons */}
-          <div className="flex space-x-2 px-4">
-            {!session ? (
-              <Link
-                href="/login"
-                className="flex items-center gap-1 px-6 py-2 border border-white rounded hover:bg-white hover:text-black transition w-auto"
-              >
-                Login
-              </Link>
-            ) : (
-              <button
-                onClick={() => signOut()}
-                className="flex items-center gap-1 px-5 py-2 bg-white text-black rounded hover:bg-green-900 transition w-auto"
-              >
-                Logout
-              </button>
-            )}
-          </div>
         </div>
-      )}
+
+        {/* Mobile Login/Logout */}
+        <div className="flex space-x-2 px-4">
+          {!session ? (
+            <Link
+              href="/login"
+              className="flex items-center gap-1 px-6 py-2 border border-white rounded hover:bg-white hover:text-black transition w-auto"
+            >
+              Login
+            </Link>
+          ) : (
+            <button
+              onClick={() => {
+                signOut();
+                setIsOpen(false);
+              }}
+              className="flex items-center gap-1 px-5 py-2 bg-white text-black rounded hover:bg-green-900 transition w-auto"
+            >
+              Logout
+            </button>
+          )}
+        </div>
+      </div>
     </nav>
   );
 };

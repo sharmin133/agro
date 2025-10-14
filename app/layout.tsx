@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
          <CurrencyProvider>
         <CartProvider>
           <NavbarWrapper>
-            <main className="min-h-screen">{children}</main>
+            <main className="min-h-screen max-w-[1920px]">{children}</main>
             <Footer />
           </NavbarWrapper>
         </CartProvider>

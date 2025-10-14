@@ -106,7 +106,7 @@ const FeaturesShop = () => {
               <div>
                 <Link 
                   href="/shop"
-                  className="inline-block bg-green-600 text-white py-3 px-6 rounded-md shadow-md hover:bg-green-800 hover:text-black transition"
+                  className="inline-block bg-green-600 text-white py-3 px-6 rounded-md shadow-md hover:bg-green-800  transition"
                 >
                   Shop Now
                 </Link>
