@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useSession } from "next-auth/react";
 import {
   BarChart,
   Bar,
@@ -10,75 +10,86 @@ import {
   Tooltip,
   ResponsiveContainer,
   Cell,
+  LabelList,
 } from "recharts";
 
-export default function DashboardContent() {
-  const data = [
-    { name: "Posts", value: 42 },
-    { name: "Users", value: 10 },
-  ];
+interface DashboardContentProps {
+  totalUsers: number;
+  totalProducts: number;
+}
+
+export default function DashboardContent({ totalUsers, totalProducts }: DashboardContentProps) {
+  const { data: session, status } = useSession();
+
+  const userData = [{ name: "Users", value: totalUsers }];
+  const productData = [{ name: "Products", value: totalProducts }];
+
+  if (status === "loading") return <p className="text-center mt-20">Loading data...</p>;
+  if (!session) return <p className="text-red-500 mt-20 text-center">You are not signed in</p>;
 
   return (
-    <main className="pt-32 px-4 md:px-8 bg-green-50 min-h-screen transition-colors duration-300">
-      {/* title */}
-      <h1 className="md:text-5xl text-3xl text-center font-bold md:mb-12 mb-6 text-green-800">
+    <main className="px-4 md:px-12 bg-green-50 min-h-screen py-12 transition-colors duration-300">
+      <h1 className="md:text-5xl text-3xl text-center font-bold mb-12 text-green-800">
         Welcome to Dashboard
       </h1>
 
-      {/* cards */}
-      <div className="flex flex-col md:flex-row md:gap-6 gap-4">
+      <div className="mb-16 text-center">
+        <p className="text-3xl font-bold text-green-900">{session.user?.name}</p>
+        <p className="text-2xl font-semibold text-green-800">{session.user?.email}</p>
+      </div>
 
-        {/* stats card */}
-        <motion.div
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="bg-green-700 p-6 rounded shadow w-full md:max-w-md transition-colors duration-300"
-        >
-          <h2 className="text-2xl font-bold mb-2 text-white">
-            Stats Card
-          </h2>
-          <p className="text-white text-xl">
-            Placeholder stats: 42 posts, 10 users
-          </p>
-        </motion.div>
-
-        {/* bar chart */}
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-white p-6 rounded shadow w-full md:max-w-md transition-colors duration-300"
-        >
-          <h2 className="text-2xl font-bold mb-4 text-black">
-            Posts vs Users
-          </h2>
-          <div className="w-full h-64 sm:h-72 md:h-64 rounded-lg p-2">
+      <div className="flex flex-col md:flex-row gap-12 justify-center items-start">
+        {/* Total Users */}
+        <div className="bg-white rounded-xl shadow-lg p-6 w-full md:w-1/2">
+          <h2 className="text-2xl font-bold mb-4 text-green-900">Total Users</h2>
+          <p className="text-green-700 mb-4 font-medium">Quantity</p>
+          <div className="w-full h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#d1d5db" />
-                <XAxis dataKey="name" stroke="#000000" />
-                <YAxis stroke="#000000" />
+              <BarChart data={userData} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#d1fae5" />
+                <XAxis dataKey="name" stroke="#065f46" />
+                <YAxis stroke="#065f46" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#000000",
+                    backgroundColor: "#065f46",
                     color: "white",
                     borderRadius: "0.5rem",
                     border: "none",
                   }}
                 />
-                <Bar dataKey="value">
-                  {data.map((entry, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      className={entry.name === "Posts" ? "fill-green-700" : "fill-black"}
-                    />
-                  ))}
+                <Bar dataKey="value" fill="#047857" barSize={80} radius={[8, 8, 0, 0]}>
+                  <LabelList dataKey="value" position="top" fill="#065f46" fontSize={18} fontWeight="bold" />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Total Products */}
+        <div className="bg-white rounded-xl shadow-lg p-6 w-full md:w-1/2">
+          <h2 className="text-2xl font-bold mb-4 text-green-900">Total Products</h2>
+          <p className="text-green-700 mb-4 font-medium">Quantity</p>
+          <div className="w-full h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={productData} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#d1fae5" />
+                <XAxis dataKey="name" stroke="#065f46" />
+                <YAxis stroke="#065f46" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#065f46",
+                    color: "white",
+                    borderRadius: "0.5rem",
+                    border: "none",
+                  }}
+                />
+                <Bar dataKey="value" fill="#10b981" barSize={80} radius={[8, 8, 0, 0]}>
+                  <LabelList dataKey="value" position="top" fill="#065f46" fontSize={18} fontWeight="bold" />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
       </div>
     </main>
   );

@@ -22,8 +22,7 @@ export default function Sidebar({
   const links = [
     { name: "Dashboard", href: "/dashboard", icon: <MdDashboard size={20} /> },
     { name: "Add Product", href: "/dashboard/products/addProduct", icon: <MdArticle size={20} /> },
-    { name: "Users", href: "/dashboard/users", icon: <MdPeople size={20} /> },
-    { name: "Home", href: "/", icon: <AiFillHome size={20} /> }, // ✅ Fixed Home icon
+    { name: "Home", href: "/", icon: <AiFillHome size={20} /> }, 
   ];
 
   return (
@@ -33,7 +32,7 @@ export default function Sidebar({
         initial={{ width: 60 }}
         animate={{ width: isOpen ? 220 : 60 }}
         transition={{ duration: 0.3 }}
-        className="hidden md:flex bg-green-200 text-black font-bold shadow-lg h-screen p-4 flex-col fixed top-0 left-0 z-50 mt-20"
+        className="hidden md:flex bg-green-200 text-black font-bold shadow-lg h-screen p-4 flex-col fixed top-0 left-0 z-50 "
       >
         {/* toggle button */}
         <button
@@ -60,7 +59,7 @@ export default function Sidebar({
       </motion.aside>
 
       {/* mobile menu icon */}
-      <div className="fixed top-24 left-4 md:hidden z-50">
+      <div className="fixed  left-4 md:hidden z-50">
         <button
           className="w-12 h-12 text-green-700 bg-white shadow rounded flex items-center justify-center hover:bg-green-100 transition"
           onClick={toggleMobile}

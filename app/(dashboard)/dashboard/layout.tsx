@@ -2,6 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import Sidebar from "../../components/Sidebar";
+import { SessionProvider } from "next-auth/react";
 
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -10,12 +11,12 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex flex-col md:flex-row ">
-      <Sidebar
+    <SessionProvider>
+        <Sidebar
         isOpen={isOpen}
         toggleSidebar={() => setIsOpen(!isOpen)}
         isMobileOpen={isMobileOpen}
-        toggleMobile={() => setIsMobileOpen(!isMobileOpen)}
-      />
+        toggleMobile={() => setIsMobileOpen(!isMobileOpen)}/>
 
      <main
   className={`flex-1 p-6 transition-all duration-300 
@@ -24,6 +25,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 >
   {children}
 </main>
+    </SessionProvider>
     </div>
   );
 }
