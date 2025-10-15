@@ -17,8 +17,11 @@ const FeaturesShop = () => {
   };
 
   return (
-    <section
-      className="relative w-full bg-fixed bg-center bg-cover"
+    <section className="flex justify-center">
+
+
+      <div
+      className="relative w-full bg-fixed bg-center bg-cover max-w-[1920px]"
       style={{ backgroundImage: "url('/image/shop.jpg')" }}
     >
       {/* Glass overlay */}
@@ -78,6 +81,7 @@ const FeaturesShop = () => {
           </div>
         </motion.div>
       </div>
+    </div>
     </section>
   );
 };

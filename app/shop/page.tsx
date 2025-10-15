@@ -8,6 +8,8 @@ import { getProducts } from "@/app/actions/getProductActions";
 import { TbCoinTaka } from "react-icons/tb";
 import { FaDollarSign } from "react-icons/fa";
 import { useCurrency } from "@/app/context/CurrencyContext";
+import NavbarWrapper from "../components/NavbarWrapper";
+import Footer from "../components/Footer";
 
 interface Product {
   id: number;
@@ -79,6 +81,8 @@ export default function ShopPage() {
   };
 
   return (
+    <div>
+      <NavbarWrapper></NavbarWrapper>
    <section className="flex justify-center bg-green-50">
      <div className="w-full max-w-[1920px]  min-h-screen bg-gray-50 py-12">
       <div className="mx-6  md:mx-24 px-6">
@@ -86,59 +90,99 @@ export default function ShopPage() {
           Fresh From Us
         </h1>
 
-        {/* === FILTER BAR (4 items in one line) === */}
-        <div className="flex flex-wrap md:flex-nowrap gap-4 mb-8 justify-between items-center">
-          {/* Search */}
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
+
+{/* === FILTER BAR (2x2 GRID LAYOUT, POLISHED) === */}
+<div className="grid grid-cols-1 md:grid-cols-2 gap-96 mb-8  mx-auto">
+
+  {/* === Row 1: All Categories + Search === */}
+  <div className="flex md:flex-nowrap items-center w-full h-11">
+    {/* All Categories Dropdown (compact) */}
+    <select
+      value={categoryFilter}
+      onChange={(e) => setCategoryFilter(e.target.value)}
+      className="w-40 h-full px-2 py-2 rounded-l-md border border-green-500 bg-white text-black 
+                 focus:outline-none focus:ring-2 focus:ring-green-600 border-r-0 text-sm"
+    >
+      <option value="">All Categories</option>
+      {categories.map((cat) => (
+        <option key={cat} value={cat}>
+          {cat}
+        </option>
+      ))}
+    </select>
+
+    {/* Search Box */}
+    <div className="relative flex-1 min-w-[180px] h-full">
+      <input
+        type="text"
+        placeholder="Search products..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full h-full px-4 pr-10 rounded-r-md border border-green-500 border-l 
+                   bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 text-sm"
+      />
+      <button
+        type="button"
+        onClick={() => {
+          
+        }}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-green-600 hover:text-green-700"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="w-5 h-5"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"
           />
+        </svg>
+      </button>
+    </div>
+  </div>
 
-          {/* Sort */}
-          <select
-            value={sortOption}
-            onChange={(e) => setSortOption(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
-          >
-            <option value="">Sort By</option>
-            <option value="lowToHigh">Price: Low to High</option>
-            <option value="highToLow">Price: High to Low</option>
-          </select>
+  {/* === Row 2: Sort By + Price Range === */}
+  <div className="flex md:flex-nowrap items-center w-full h-11">
+    {/* Sort Dropdown (compact like All Categories) */}
+    <select
+      value={sortOption}
+      onChange={(e) => setSortOption(e.target.value)}
+      className="w-40 h-full px-3 py-2 rounded-l-md border border-green-500 bg-white text-black 
+                 focus:outline-none focus:ring-2 focus:ring-green-600 border-r-0 text-sm"
+    >
+      <option value="">Sort By</option>
+      <option value="lowToHigh">Price: Low to High</option>
+      <option value="highToLow">Price: High to Low</option>
+    </select>
 
-          {/* Category Dropdown */}
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md border border-green-500 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-600 min-w-[180px]"
-          >
-            <option value="">All Categories</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+    {/* Price Range (fills rest of row) */}
+    <div className="flex items-center gap-2 px-3 py-2 rounded-r-md border border-green-500 bg-white 
+                    flex-1 min-w-[180px] border-l h-full">
+      <p className="text-sm text-gray-700 whitespace-nowrap">Price:</p>
+      <input
+        type="range"
+        min={0}
+        max={1000}
+        value={priceRange[1]}
+        onChange={(e) => setPriceRange([0, Number(e.target.value)])}
+        className="w-full accent-green-600"
+      />
+      <span className="text-green-700 font-medium flex items-center gap-1 text-sm whitespace-nowrap">
+        {getCurrencySymbol()} {(priceRange[1] * conversionRates[currency]).toFixed(2)}
+      </span>
+    </div>
+  </div>
 
-          {/* Price Range */}
-          <div className="flex items-center gap-2 px-3 py-2 rounded-md border border-green-500 bg-white flex-1 min-w-[180px]">
-            <p className="text-sm text-gray-700">Price:</p>
-            <input
-              type="range"
-              min={0}
-              max={1000}
-              value={priceRange[1]}
-              onChange={(e) => setPriceRange([0, Number(e.target.value)])}
-              className="w-full accent-green-600"
-            />
-            <span className="text-green-700 font-medium flex items-center gap-1 text-sm">
-              {getCurrencySymbol()}{" "}
-              {(priceRange[1] * conversionRates[currency]).toFixed(2)}
-            </span>
-          </div>
-        </div>
+</div>
+
+
+
+
 
         {/* === PRODUCT GRID (4 per row) === */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
@@ -235,5 +279,7 @@ export default function ShopPage() {
       </div>
     </div>
    </section>
+   <Footer></Footer>
+   </div>
   );
 }

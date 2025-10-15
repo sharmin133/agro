@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import NavbarWrapper from "../components/NavbarWrapper";
+import Footer from "../components/Footer";
 
 const AboutUs = () => {
   return (
+    <div><NavbarWrapper></NavbarWrapper>
   <section className="flex justify-center bg-gradient-to-b from-white via-green-50 to-green-100">
 
       <div className="w-full max-w-[1920px] bg-gradient-to-b from-white via-green-50 to-green-100 ">
@@ -94,6 +97,8 @@ const AboutUs = () => {
 
     </div>
   </section>
+  <Footer></Footer>
+  </div>
   );
 };
 

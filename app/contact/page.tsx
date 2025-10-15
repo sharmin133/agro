@@ -3,6 +3,8 @@
 import { useForm, SubmitHandler } from "react-hook-form";
 import Image from "next/image";
 import { Phone } from "lucide-react";
+import Footer from "../components/Footer";
+import NavbarWrapper from "../components/NavbarWrapper";
 
 interface ContactFormInputs {
   name: string;
@@ -25,10 +27,12 @@ const ContactPage = () => {
   };
 
   return (
+      <div>
+          <NavbarWrapper></NavbarWrapper>
   <section className="flex justify-center bg-gray-50 ">
 
 
-      <section className="w-full max-w-[1920px] min-h-screen bg-gray-50">
+      <div className="w-full max-w-[1920px] min-h-screen bg-gray-50">
       {/* Banner */}
       <div className="relative w-full h-80 md:h-[500px]">
         <Image
@@ -124,8 +128,10 @@ const ContactPage = () => {
           ></iframe>
         </div>
       </div>
-    </section>
+    </div>
   </section>
+ <Footer></Footer>
+   </div>
   );
 };
 
