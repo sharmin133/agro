@@ -107,7 +107,7 @@ const Navbar = () => {
                 </Link>
               ))}
 
-          
+
 
                 {mounted && session && session.user.role === "vendor" && (
                 <Link
@@ -117,7 +117,7 @@ const Navbar = () => {
                   <PlusCircle size={18} />Dashboard
                 </Link>
               )}
-              
+
             </div>
 
             {/* Right Side */}
@@ -224,7 +224,7 @@ const Navbar = () => {
           </Link>
         ))}
 
-  
+
 
         {mounted && (
           <Link
@@ -287,3 +287,18 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+
+// DATABASE_URL="postgresql://neondb_owner:npg_x5lLuwYqUam9@ep-curly-bird-a158gxoi-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+
+// NEXTAUTH_SECRET=b39e2c01b7b4444f89f84b92c2d86c1a0e3e6f97f8714d6d8a5f0e18b5cb9d7e
+
+// IMGBB_API_KEY=ef0a315914526fd07868fda22d20c5f6
+
+// SMTP_HOST=smtp.gmail.com
+// SMTP_PORT=587
+// SMTP_USER=joyzettabyte@gmail.com
+// SMTP_PASSWORD=axaawnuqxgjoflgj
+// SMTP_FROM_NAME=ZettaAgro
+// SMTP_FROM_EMAIL=joyzettabyte@gmail.com
+// NEXTAUTH_URL=http://localhost:3000
